@@ -21,22 +21,23 @@ The roles are split like this.
 | Role | Owner | What it does |
 | --- | --- | --- |
 | Conductor | Grok Bot (substitute: a Claude background session) | Triage issues, dispatch instructions to implementation threads, consolidate review results |
-| Implementation | GLM (threads on T3 Code) | Implement one issue at a time, leave a fixed-format implementer memo |
-| Review | Codex (second review: Claude) | Review PRs; Claude is added on high-risk PRs and a sample of normal ones |
-| Merge | Kodiak (a hosted merge-queue tool) | Take in PRs that pass |
-| Judgment | Human (me) | Only three things: attach ready-for-agent, merge, decide direction |
+| Implementation | GLM, Devin CLI, etc. (assignment canon: agent-team.toml) | Implement one issue at a time, leave a fixed-format implementer memo |
+| Review | Delegated by the implementer (usually a Codex/Devin rotation; multiple reviewers on high-risk PRs) | Review PRs; Claude joins on high-risk PRs and samples |
+| QA | pelway-qa (a third GitHub App identity) | Independently verifies required checks and acceptance criteria per head SHA, leaves a pass/fail comment |
+| Merge | Kodiak (a hosted merge-queue tool) | Take in PRs carrying the automerge label |
+| Judgment | Human (me) | Attach ready-for-agent and move board cards, merge exception-category PRs myself, decide direction |
 
-This table is a simplification of the main roles, and the roster has already changed: a few days in, Devin CLI was added to implementation and review.
+This table is a simplification of the main roles, and the roster keeps changing: when this was drafted, implementation was GLM only, but Devin CLI joined implementation and review, and review delegation is now issued by the implementer itself.
 
 While the conductor is stopped by its weekly session limit, Claude takes over; the handoff procedure is canonicalized in the spec and a runbook.
 
 ![The exception path when the conductor stops: Claude takes over per the runbook](/img/conductor-failover.en.svg)
 
-A task flows in this order. An issue is filed, and anything splittable is broken into sub-issues. Once I attach the ready-for-agent label — the go-ahead signal — the conductor dispatches it to a GLM implementation thread, the resulting PR is reviewed by Codex, and whatever passes enters the merge queue and gets merged.
+A task flows in this order. An issue is filed, and anything splittable is broken into sub-issues. Attaching the ready-for-agent label puts the issue onto a GitHub Projects board's Backlog automatically; only the cards I move to Todo become work. The conductor patrols Todo, attaches an agent:working label, and dispatches to an implementation thread; the implementer then delegates the review itself. Today a PR merges only after the review approval, the required checks, and a QA pass comment matching the head SHA — then the conductor attaches the automerge label and Kodiak merges it.
 
 ## Mechanisms That Make It Work
 
-Four pieces that should transfer if you want to reproduce this.
+Five pieces that should transfer if you want to reproduce this.
 
 **Canonicalization**: handoff procedures, role assignments, and operational rules live in the spec, runbooks, AGENTS.md, and shared skills. Agent memory does not carry across sessions, so anything not written down disappears. Even small rules are systematized — for example, human-facing messages must always render issue and PR numbers as full URL links. For development skills I adopted [mattpocock/skills](https://github.com/mattpocock/skills).
 
@@ -53,13 +54,15 @@ Four pieces that should transfer if you want to reproduce this.
 
 With this memo, the conductor can issue the next instruction without holding the thread's context.
 
-**Review attribution**: review results must state the assignee, model name, and effort in a fixed format. Which model and effort a PR goes to is decided by its contents — size, changed paths, labels, and the number of review round-trips.
+**Review attribution**: review results must state the assignee, model name, and effort in a fixed format. Which model and effort a PR goes to is decided by its contents — size, changed paths, labels, and the number of review round-trips. PR comments are templated too: the implementer posts a delegation comment carrying the head SHA, and review rounds are recorded under "round N" headings.
 
-**Separate merge queue**: to keep GLM implementation slots from clogging on merge waits, merge handling was split off into Kodiak.
+**Separate merge queue**: to keep GLM implementation slots from clogging on merge waits, merge handling was split off into Kodiak. Kodiak only takes PRs carrying the automerge label, which only the conductor may attach. The label's conditions are: approval, required checks, a QA pass comment on the same SHA as head, and not falling into an exception category — PRs that do (those past a set number of review rounds, or ones changing GitHub Actions or key configuration) are merged by me directly.
+
+**Visible state**: the biggest mechanism added since drafting is this one. Tasks are filed through a fixed Issue Form, and state labels move on GitHub: agent:working (who holds it), agent:devin, needs-human (waiting on a human decision). A required pr-size check caps diff lines, with a human-approved exception label as the escape path. Role assignments and slot limits live in agent-team.toml as canon, with per-developer overrides in an untracked local file.
 
 ## Benefits and Friction (Observed)
 
-Only things that actually happened, not predictions. In raw numbers: from the repository's start to the writing of this post — about ten days — 256 issues were filed and 195 PRs were merged (counted on GitHub on 2026-11-18). Since the flow itself was being assembled during the same period, not all 195 went through the flow in its current form.
+Only things that actually happened, not predictions. In raw numbers: about three weeks in, 514 issues have been filed and 342 PRs merged (counted on GitHub on 2026-11-30; at the first draft on 11-18 it was 256 issues and 195 PRs). Since the flow itself was being assembled during the same period, not all 342 went through the flow in its current form.
 
 | Aspect | Benefit | Downside / friction |
 | --- | --- | --- |
@@ -72,7 +75,7 @@ As countermeasures, I wrote the substitute procedure into a runbook and made the
 
 One concrete case: a pull request received two approval reviews five minutes apart — a double command. The instruction the primary issued right before stopping, and the one the substitute issued right after taking over, pointed at the same target. It doubled the review effort and left it ambiguous which verdict counted. In response, the runbook now spells out the takeover triggers (the primary has reported no activity for a set period, or has recorded itself as blocked) and the handoff order (reconcile the actual GitHub state against the auxiliary records before acting), plus the principle that the substitute must not create state only it knows about. When the primary returns, it reads the substitute's worklog and continues from the GitHub state.
 
-Delegation is not a rare exception: the worklogs record six substitute runs over five days of this period, so the conductor stops somewhere almost every day. The congestion only relocated, the rate limit itself remains, and the constant effort of writing canonical docs is honestly heavy. A misreading of a usage limit also once caused the implementation slot count to be lowered and reverted on the same day.
+Delegation is not a rare exception: eleven substitute worklogs were recorded between November 12 and 22 — the conductor was stopping somewhere almost daily. No substitute worklog has been recorded since the 23rd (I won't speculate why). The congestion only relocated, the rate limit itself remains, and the constant effort of writing canonical docs is honestly heavy. A misreading of a usage limit also once caused the implementation slot count to be lowered and reverted on the same day.
 
 ![The rate limit moving from implementation to review to the merge queue](/img/bottleneck-moves.en.svg)
 
@@ -87,7 +90,16 @@ As a concrete example, here is the timeline of the task that fixed the productio
 
 The rule is that this loop stays closed between the implementation thread and the reviewer, so neither the conductor nor I intervened during those 90 minutes.
 
-Below is an excerpt of that ADR edited for this post (the original lives at `docs/adr/0012-production-topology-single-host.md` in the public Pelway repository).
+### One more: a recent example (review delegation as it works now)
+
+As an example from after the mechanism changed, here is the task that built the desktop client foundation.
+
+1. The window-opening client issue was too large, so a human split it into two via a split-plan comment. The second PR was built stacked on the first, then rebased onto main after the first merged.
+2. The implementation thread delegated the review itself, posting delegation comments carrying the head SHA on the PR. It was classified high-risk, so it went to multiple reviewers.
+3. Early rounds fell to Claude because Codex hit its usage limit and the delegation failed; once Codex recovered, the two reviewers ran in parallel. Five rounds were recorded under "round N" headings.
+4. I merged it myself after verifying an actual screenshot of the opened window. About three and a half hours from draft PR to merge.
+
+Below is an excerpt of the ADR from the first case, edited for this post (the original lives at `docs/adr/0012-production-topology-single-host.md` in the public Pelway repository).
 
 > **Background**: an ADR to fix the production placement policy up front. It explicitly scopes out the actual hosting contract, deployment work, and writing the compose files. The reason for this choice was to keep operations simple, and to use a topology where I can see and understand every part myself when something stops.
 >
