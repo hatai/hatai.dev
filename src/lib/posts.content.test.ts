@@ -1,8 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import { getPost, getPosts, getTranslation, parsePostFile, posts } from './posts'
 
-const FIRST_SLUG = 'why-i-built-this-site-with-tanstack-solid-start'
-const SECOND_SLUG = 'dev-environment-muse-t3-mcp'
+const LAUNCH_SLUG = 'why-i-built-this-site-with-tanstack-solid-start'
+const DEV_ENV_SLUG = 'dev-environment-muse-t3-mcp'
+const AGENT_FLOW_SLUG = 'building-an-agent-team-development-flow'
+
+const SLUGS = [LAUNCH_SLUG, DEV_ENV_SLUG, AGENT_FLOW_SLUG] as const
+
+const DATES: Record<(typeof SLUGS)[number], string> = {
+  'why-i-built-this-site-with-tanstack-solid-start': '2026-08-24',
+  'dev-environment-muse-t3-mcp': '2026-11-18',
+  'building-an-agent-team-development-flow': '2026-11-18',
+}
 
 describe('blog content', () => {
   it('names the file when YAML frontmatter fails to parse', () => {
@@ -15,21 +24,26 @@ describe('blog content', () => {
   })
 
   it('parses all shipped posts without errors', () => {
-    expect(posts).toHaveLength(4)
+    expect(posts).toHaveLength(6)
   })
-  it('exposes both posts per language, newest first', () => {
-    const en = getPosts('en')
-    const ja = getPosts('ja')
-    expect(en).toHaveLength(2)
-    expect(ja).toHaveLength(2)
-    expect(en.map((p) => p.slug)).toEqual([SECOND_SLUG, FIRST_SLUG])
-    expect(ja.map((p) => p.slug)).toEqual([SECOND_SLUG, FIRST_SLUG])
-    for (const post of en) expect(post.lang).toBe('en')
-    for (const post of ja) expect(post.lang).toBe('ja')
+
+  it('exposes the expected slugs per language, oldest last', () => {
+    for (const lang of ['en', 'ja'] as const) {
+      const langPosts = getPosts(lang)
+      expect(langPosts).toHaveLength(3)
+      expect(langPosts.map((post) => post.slug).sort()).toEqual(
+        [...SLUGS].sort(),
+      )
+      // The two 2026-11-18 posts tie on date; only the oldest is pinned.
+      expect(langPosts.at(-1)!.slug).toBe(LAUNCH_SLUG)
+      for (const post of langPosts) {
+        expect(post.lang).toBe(lang)
+      }
+    }
   })
 
   it('links each pair as translations in both directions', () => {
-    for (const slug of [FIRST_SLUG, SECOND_SLUG]) {
+    for (const slug of SLUGS) {
       const en = getPost('en', slug)!
       const ja = getPost('ja', slug)!
       expect(getTranslation(en)).toBe(ja)
@@ -39,10 +53,10 @@ describe('blog content', () => {
   })
 
   it('carries the published dates', () => {
-    expect(getPost('en', FIRST_SLUG)!.date).toBe('2026-08-24')
-    expect(getPost('ja', FIRST_SLUG)!.date).toBe('2026-08-24')
-    expect(getPost('en', SECOND_SLUG)!.date).toBe('2026-11-18')
-    expect(getPost('ja', SECOND_SLUG)!.date).toBe('2026-11-18')
+    for (const slug of SLUGS) {
+      expect(getPost('en', slug)!.date).toBe(DATES[slug])
+      expect(getPost('ja', slug)!.date).toBe(DATES[slug])
+    }
   })
 
   it('renders markdown with headings in every post', () => {
@@ -53,7 +67,7 @@ describe('blog content', () => {
 
   it('renders footnotes in the dev-environment post', () => {
     for (const lang of ['en', 'ja'] as const) {
-      const html = getPost(lang, SECOND_SLUG)!.html
+      const html = getPost(lang, DEV_ENV_SLUG)!.html
       expect(html).toContain('data-footnote-ref')
       expect(html).toContain('class="footnotes"')
       expect(html).toContain('id="footnote-muse"')
@@ -62,7 +76,7 @@ describe('blog content', () => {
 
   it('renders code blocks and links in the launch post', () => {
     for (const lang of ['en', 'ja'] as const) {
-      const html = getPost(lang, FIRST_SLUG)!.html
+      const html = getPost(lang, LAUNCH_SLUG)!.html
       expect(html).toContain('<code')
       expect(html).toContain('<pre>')
       expect(html).toContain('<a href="mailto:me@hatai.dev">')
