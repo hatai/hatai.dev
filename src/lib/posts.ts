@@ -1,6 +1,6 @@
-import { Marked } from 'marked'
-import markedFootnote from 'marked-footnote'
+import { renderHtml } from '@tanstack/markdown/html'
 import { load as loadYaml } from 'js-yaml'
+import { highlightMarkdownCode } from './highlight'
 import type { Locale } from './i18n'
 
 export interface Post {
@@ -12,9 +12,6 @@ export interface Post {
   date: string
   html: string
 }
-
-const marked = new Marked()
-marked.use(markedFootnote())
 
 const FILE_NAME_RE = /^(.+)\.(en|ja)\.md$/
 const FRONTMATTER_RE = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/
@@ -63,7 +60,7 @@ export function parsePostFile(name: string, source: string): Post {
     title: data.title,
     description: typeof data.description === 'string' ? data.description : '',
     date: data.date,
-    html: marked.parse(sourceMatch[2]) as string,
+    html: renderHtml(sourceMatch[2], { highlighter: highlightMarkdownCode }),
   }
 }
 

@@ -44,7 +44,7 @@ Nani!? is an exceptional AI-powered translation tool that I love using. I am als
 
 ## Minimalist Design
 
-There is only one accent color, a single-column layout with a line length that is easy to read, and light/dark modes are handled solely via `prefers-color-scheme` with no JavaScript for toggling. Articles are Markdown files parsed at build time, rendered with `marked`, and styled using Tailwind's typography plugin.
+There is only one accent color, a single-column layout with a line length that is easy to read, and light/dark modes are handled solely via `prefers-color-scheme` with no JavaScript for toggling. Articles are Markdown files parsed at build time, rendered with TanStack Markdown, and styled using Tailwind's typography plugin.
 
 ## What's Next
 

@@ -35,7 +35,7 @@ describe('parsePostFile', () => {
 
   it('renders markdown body to HTML', () => {
     const post = parsePostFile('hello-world.en.md', EN_POST)
-    expect(post.html).toContain('<h1>Heading</h1>')
+    expect(post.html).toContain('<h1 id="heading">Heading</h1>')
     expect(post.html).toContain('<strong>bold</strong>')
   })
 
