@@ -3,6 +3,7 @@ import { getPost, getPosts, getTranslation, parsePostFile, posts } from './posts
 
 const FIRST_SLUG = 'why-i-built-this-site-with-tanstack-solid-start'
 const SECOND_SLUG = 'dev-environment-muse-t3-mcp'
+const THIRD_SLUG = 'claude-code-mod-review-requests'
 
 describe('blog content', () => {
   it('names the file when YAML frontmatter fails to parse', () => {
@@ -15,21 +16,21 @@ describe('blog content', () => {
   })
 
   it('parses all shipped posts without errors', () => {
-    expect(posts).toHaveLength(4)
+    expect(posts).toHaveLength(6)
   })
   it('exposes both posts per language, newest first', () => {
     const en = getPosts('en')
     const ja = getPosts('ja')
-    expect(en).toHaveLength(2)
-    expect(ja).toHaveLength(2)
-    expect(en.map((p) => p.slug)).toEqual([SECOND_SLUG, FIRST_SLUG])
-    expect(ja.map((p) => p.slug)).toEqual([SECOND_SLUG, FIRST_SLUG])
+    expect(en).toHaveLength(3)
+    expect(ja).toHaveLength(3)
+    expect(en.map((p) => p.slug)).toEqual([THIRD_SLUG, SECOND_SLUG, FIRST_SLUG])
+    expect(ja.map((p) => p.slug)).toEqual([THIRD_SLUG, SECOND_SLUG, FIRST_SLUG])
     for (const post of en) expect(post.lang).toBe('en')
     for (const post of ja) expect(post.lang).toBe('ja')
   })
 
   it('links each pair as translations in both directions', () => {
-    for (const slug of [FIRST_SLUG, SECOND_SLUG]) {
+    for (const slug of [FIRST_SLUG, SECOND_SLUG, THIRD_SLUG]) {
       const en = getPost('en', slug)!
       const ja = getPost('ja', slug)!
       expect(getTranslation(en)).toBe(ja)
@@ -43,6 +44,17 @@ describe('blog content', () => {
     expect(getPost('ja', FIRST_SLUG)!.date).toBe('2026-08-24')
     expect(getPost('en', SECOND_SLUG)!.date).toBe('2026-11-18')
     expect(getPost('ja', SECOND_SLUG)!.date).toBe('2026-11-18')
+    expect(getPost('en', THIRD_SLUG)!.date).toBe('2026-12-15')
+    expect(getPost('ja', THIRD_SLUG)!.date).toBe('2026-12-15')
+  })
+
+  it('renders footnotes in the review-requests post', () => {
+    for (const lang of ['en', 'ja'] as const) {
+      const html = getPost(lang, THIRD_SLUG)!.html
+      expect(html).toContain('data-footnote-ref')
+      expect(html).toContain('class="footnotes"')
+      expect(html).toContain('id="footnote-mod"')
+    }
   })
 
   it('renders markdown with headings in every post', () => {

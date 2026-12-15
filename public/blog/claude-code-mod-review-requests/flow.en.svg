@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 320" role="img" aria-labelledby="t d" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif">
+  <title id="t">How noticing a review request changed</title>
+  <desc id="d">Before: a review request on GitHub was announced with a mention in Teams, read once and put off, then forgotten or scrolled away. After the Mod: the Mod checks every five minutes and the request stays on the Claude Code screen, so it gets noticed right away.</desc>
+  <style>
+    .box { fill: none; stroke: #c8c4ba; stroke-width: 1.5; }
+    .acc { fill: none; stroke: #9a3412; stroke-width: 1.5; }
+    .wip { stroke-dasharray: 5 4; }
+    .ln  { stroke: #a8a49a; stroke-width: 1.5; fill: none; }
+    .fg  { fill: #1c1b18; }
+    .mut { fill: #6f6c66; }
+    .mf  { fill: #a8a49a; }
+    @media (prefers-color-scheme: dark) {
+      .box { stroke: #45423c; }
+      .acc { stroke: #fb923c; }
+      .ln  { stroke: #6f6c66; }
+      .fg  { fill: #e9e7e2; }
+      .mut { fill: #a09d95; }
+      .mf  { fill: #6f6c66; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L8,4 L0,8 z" class="mf"/>
+    </marker>
+  </defs>
+
+  <!-- lane A: before -->
+  <text class="fg" x="24" y="97" font-size="13" font-weight="600">Before</text>
+
+  <rect class="box" x="170" y="64" width="180" height="56" rx="8"/>
+  <text class="fg" x="260" y="89" font-size="14" font-weight="600" text-anchor="middle">GitHub</text>
+  <text class="mut" x="260" y="109" font-size="11.5" text-anchor="middle">review requested</text>
+  <path class="ln" d="M350,92 L371,92" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="375" y="64" width="180" height="56" rx="8"/>
+  <text class="fg" x="465" y="89" font-size="14" font-weight="600" text-anchor="middle">Teams</text>
+  <text class="mut" x="465" y="109" font-size="11.5" text-anchor="middle">ping with a mention</text>
+  <path class="ln" d="M555,92 L576,92" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="580" y="64" width="160" height="56" rx="8"/>
+  <text class="fg" x="660" y="89" font-size="13" font-weight="600" text-anchor="middle">Read once</text>
+  <text class="mut" x="660" y="109" font-size="11.5" text-anchor="middle">"I'll do it later"</text>
+  <path class="ln" d="M740,92 L761,92" marker-end="url(#arrow)"/>
+
+  <rect class="box wip" x="765" y="64" width="160" height="56" rx="8"/>
+  <text class="fg" x="845" y="89" font-size="13" font-weight="600" text-anchor="middle">Forgotten</text>
+  <text class="mut" x="845" y="109" font-size="11.5" text-anchor="middle">scrolled away</text>
+
+  <!-- lane B: after -->
+  <text class="fg" x="24" y="237" font-size="13" font-weight="600">After the Mod</text>
+
+  <rect class="box" x="170" y="204" width="180" height="56" rx="8"/>
+  <text class="fg" x="260" y="229" font-size="14" font-weight="600" text-anchor="middle">GitHub</text>
+  <text class="mut" x="260" y="249" font-size="11.5" text-anchor="middle">review requested</text>
+  <path class="ln" d="M350,232 L371,232" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="375" y="204" width="180" height="56" rx="8"/>
+  <text class="fg" x="465" y="229" font-size="14" font-weight="600" text-anchor="middle">The Mod</text>
+  <text class="mut" x="465" y="249" font-size="11.5" text-anchor="middle">checks every 5 minutes</text>
+  <path class="ln" d="M555,232 L576,232" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="580" y="204" width="160" height="56" rx="8"/>
+  <text class="fg" x="660" y="229" font-size="13" font-weight="600" text-anchor="middle">Claude Code screen</text>
+  <text class="mut" x="660" y="249" font-size="11.5" text-anchor="middle">always on display</text>
+  <path class="ln" d="M740,232 L761,232" marker-end="url(#arrow)"/>
+
+  <rect class="acc" x="765" y="204" width="160" height="56" rx="8"/>
+  <text class="fg" x="845" y="240" font-size="14" font-weight="600" text-anchor="middle">Noticed</text>
+</svg>

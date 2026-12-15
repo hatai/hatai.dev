@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 215" role="img" aria-labelledby="t d" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif">
+  <title id="t">review-requests プラグインの仕組み</title>
+  <desc id="d">プラグインが各自の gh 認証で5分ごとに gh api graphql を叩いて GitHub API からレビュー依頼を取り、ローカルにキャッシュし、ステータスライン・パネル・トーストに表示する。LLM は使わない。</desc>
+  <style>
+    .box { fill: none; stroke: #c8c4ba; stroke-width: 1.5; }
+    .acc { fill: none; stroke: #9a3412; stroke-width: 1.5; }
+    .ln  { stroke: #a8a49a; stroke-width: 1.5; fill: none; }
+    .fg  { fill: #1c1b18; }
+    .mut { fill: #6f6c66; }
+    .mf  { fill: #a8a49a; }
+    @media (prefers-color-scheme: dark) {
+      .box { stroke: #45423c; }
+      .acc { stroke: #fb923c; }
+      .ln  { stroke: #6f6c66; }
+      .fg  { fill: #e9e7e2; }
+      .mut { fill: #a09d95; }
+      .mf  { fill: #6f6c66; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L8,4 L0,8 z" class="mf"/>
+    </marker>
+  </defs>
+
+  <rect class="box" x="24" y="72" width="150" height="56" rx="8"/>
+  <text class="fg" x="99" y="97" font-size="14" font-weight="600" text-anchor="middle">GitHub</text>
+  <text class="mut" x="99" y="117" font-size="11" text-anchor="middle">API (GraphQL)</text>
+
+  <path class="ln" d="M174,100 L210,100" marker-end="url(#arrow)"/>
+  <text class="mut" x="192" y="86" font-size="10.5" text-anchor="middle">gh api graphql</text>
+  <text class="mut" x="192" y="122" font-size="10.5" text-anchor="middle">5分ごと</text>
+
+  <rect class="acc" x="214" y="56" width="250" height="88" rx="10"/>
+  <text class="fg" x="339" y="84" font-size="13.5" font-weight="600" text-anchor="middle">review-requests プラグイン</text>
+  <text class="mut" x="339" y="106" font-size="11" text-anchor="middle">Mod として Claude Code の中で動く</text>
+  <text class="mut" x="339" y="124" font-size="11" text-anchor="middle">各自の gh 認証で実行</text>
+  <text class="mut" x="339" y="168" font-size="11" text-anchor="middle">LLM は使わない（結果は決定的）</text>
+
+  <path class="ln" d="M464,100 L500,100" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="504" y="72" width="150" height="56" rx="8"/>
+  <text class="fg" x="579" y="106" font-size="13" font-weight="600" text-anchor="middle">ローカルキャッシュ</text>
+
+  <path class="ln" d="M654,100 L690,100" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="694" y="28" width="222" height="36" rx="8"/>
+  <text class="fg" x="805" y="51" font-size="12.5" font-weight="600" text-anchor="middle">ステータスライン</text>
+
+  <rect class="box" x="694" y="82" width="222" height="36" rx="8"/>
+  <text class="fg" x="805" y="105" font-size="12.5" font-weight="600" text-anchor="middle">パネル（自動で開く）</text>
+
+  <rect class="box" x="694" y="136" width="222" height="36" rx="8"/>
+  <text class="fg" x="805" y="159" font-size="12.5" font-weight="600" text-anchor="middle">トースト</text>
+
+  <text class="mut" x="805" y="196" font-size="11" text-anchor="middle">待たせている時間も表示</text>
+</svg>
