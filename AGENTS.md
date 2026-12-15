@@ -8,7 +8,7 @@ Personal portfolio + blog for HAMADA Taigen, bilingual EN (`/`) / JA (`/ja`). St
 
 ```
 src/content/blog/*.md ──import.meta.glob(?raw, eager)──▶ src/lib/posts.ts (parsePostFile)
-   filename <slug>.<en|ja>.md → slug+lang; js-yaml frontmatter; marked → html
+   filename <slug>.<en|ja>.md → slug+lang; js-yaml frontmatter; TanStack Markdown → html (code fences highlighted by TanStack Highlight via src/lib/highlight.ts; theme CSS for .prose in src/styles/app.css)
    module-level posts[] + pure helpers: getPosts(lang) · getPost(lang, slug) · getTranslation(post)
         │
         ▼

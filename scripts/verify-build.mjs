@@ -74,6 +74,14 @@ const pages = [
     'ja/blog/claude-code-mod-review-requests/index.html',
     'class="footnotes"',
   ],
+  [
+    'blog/claude-code-mod-review-requests/index.html',
+    'class="tm-code"',
+  ],
+  [
+    'ja/blog/claude-code-mod-review-requests/index.html',
+    'class="tm-code"',
+  ],
   ['index.html', 'gitz'],
   ['ja/index.html', 'gitz'],
   ['404.html', 'Page not found'],

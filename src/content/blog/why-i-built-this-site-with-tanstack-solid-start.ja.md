@@ -44,7 +44,7 @@ Nani!? は AI を利用した、非常に優れた翻訳ツールで愛用して
 
 ## デザインはミニマルに
 
-アクセントカラーは1色、本文は読みやすい行長の1カラム、ライト/ダークは `prefers-color-scheme` だけで処理 — 切り替え用のJavaScriptはありません。記事はビルド時にパースされる Markdown ファイルで、`marked` でレンダリングし、Tailwind の typography プラグインでスタイリングしています。
+アクセントカラーは1色、本文は読みやすい行長の1カラム、ライト/ダークは `prefers-color-scheme` だけで処理 — 切り替え用のJavaScriptはありません。記事はビルド時にパースされる Markdown ファイルで、TanStack Markdown でレンダリングし、Tailwind の typography プラグインでスタイリングしています。
 
 ## 今後の予定
 

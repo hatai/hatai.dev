@@ -53,7 +53,15 @@ describe('blog content', () => {
       const html = getPost(lang, THIRD_SLUG)!.html
       expect(html).toContain('data-footnote-ref')
       expect(html).toContain('class="footnotes"')
-      expect(html).toContain('id="footnote-mod"')
+      expect(html).toContain('id="user-content-fn-mod"')
+    }
+  })
+
+  it('renders highlighted code blocks in the review-requests post', () => {
+    for (const lang of ['en', 'ja'] as const) {
+      const html = getPost(lang, THIRD_SLUG)!.html
+      expect(html).toContain('<pre class="tm-code" data-lang="json">')
+      expect(html).toContain('th-token')
     }
   })
 
@@ -68,7 +76,7 @@ describe('blog content', () => {
       const html = getPost(lang, SECOND_SLUG)!.html
       expect(html).toContain('data-footnote-ref')
       expect(html).toContain('class="footnotes"')
-      expect(html).toContain('id="footnote-muse"')
+      expect(html).toContain('id="user-content-fn-muse"')
     }
   })
 
@@ -76,7 +84,8 @@ describe('blog content', () => {
     for (const lang of ['en', 'ja'] as const) {
       const html = getPost(lang, FIRST_SLUG)!.html
       expect(html).toContain('<code')
-      expect(html).toContain('<pre>')
+      expect(html).toContain('<pre class="tm-code" data-lang="ts">')
+      expect(html).toContain('th-token')
       expect(html).toContain('<a href="mailto:me@hatai.dev">')
     }
   })
