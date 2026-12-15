@@ -10,13 +10,13 @@ date: "2026-12-15"
 
 I do my main development locally with Claude Code, and I also develop in the cloud at the same time with Devin and Cursor, so a lot of PRs get created. Reviews of those PRs taking forever was what hurt.
 
+Underneath that, the mechanism for noticing review requests was gone. When we were using Slack, GitHub's Scheduled Reminders were there: every review request came in as a DM from the GitHub Slack app, so I noticed. Now we've moved to Teams, and there is no official feature for that.
+
 Even when I posted a message with a mention in Teams, people wouldn't notice (maybe they did notice, but they'd read it once, think "later", and then forget it. And honestly, Teams mentions feel easier to miss than Slack's did, even when they do arrive).
 
-When we were using Slack, GitHub's Scheduled Reminders were there: every review request came in as a DM from the GitHub Slack app, so I noticed. Now we've moved to Teams, and there is no official feature for that.
+What was left all depended on individual awareness: going to GitHub to check whether any PRs had you assigned as a reviewer, using a browser with GitHub integration like Arc. So people who didn't notice kept not noticing, and requests concentrated on the people who did.
 
-The reviewer side was the same. Going to GitHub to check whether any PRs had me assigned, using a browser with GitHub integration like Arc — it was all left to individual awareness. So people who didn't notice kept not noticing, and requests concentrated on the people who did. I get a lot of requests, and I'm also on the side that only sends requests to the fast reviewers.
-
-I use the Arc / Dia browser myself, so I'd gotten to where I notice requests right away even without any of this. What I couldn't do anything about was my own PRs being kept waiting.
+I get a lot of requests, and I'm also on the side that only sends requests to the fast reviewers. I use the Arc / Dia browser myself, so I'd gotten to where I notice requests right away even without any of this. What I couldn't do anything about was my own PRs being kept waiting.
 
 And when you're focused on developing, you just don't notice in the first place. Having to leave Claude Code just to check was a hassle too.
 
