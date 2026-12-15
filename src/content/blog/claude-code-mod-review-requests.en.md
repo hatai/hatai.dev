@@ -64,9 +64,11 @@ Checks run every five minutes, so a new request can take up to about five minute
 
 ## The security line
 
-There isn't one. It's managed in an internal private repository, so I figure security only becomes an issue when something is truly bad.
+Allowing plugins from an internal marketplace needed a written rule for what is permitted.
 
-The one thing I did write down as a rule for allowing plugins: whether approval is needed is judged not by whether code gets executed, but by where the data goes. Only reviewed plugins are allowed, listed by name. This plugin only talks to github.com and a holiday-data source, and the PR data it fetches never gets sent into the model's context.
+Whether approval is required is judged not by whether code gets executed, but by where the data goes. A Mod runs inside Claude Code's process, so in principle it can reach local files and environment variables. That is exactly why the line is drawn at where information gets sent, rather than at the fact that code runs.
+
+Only reviewed plugins are allowed, listed by name. This plugin only talks to github.com and a holiday-data source, and the PR data it fetches never gets sent into the model's context. Distribution is also limited to an internal private repository.
 
 ## Current status
 
