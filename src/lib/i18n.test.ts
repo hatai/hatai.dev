@@ -3,6 +3,7 @@ import {
   alternateLocalePath,
   localeFromPath,
   localePath,
+  prefersJapanese,
   ui,
   type Locale,
 } from './i18n'
@@ -39,6 +40,26 @@ describe('localeFromPath', () => {
     expect(localeFromPath('/jack')).toBe<Locale>('en')
     expect(localeFromPath('/ja')).toBe<Locale>('ja')
     expect(localeFromPath('/ja/blog/x')).toBe<Locale>('ja')
+  })
+})
+
+describe('prefersJapanese', () => {
+  it('lets an explicit saved choice win over the browser language', () => {
+    expect(prefersJapanese('en', ['ja-JP'])).toBe(false)
+    expect(prefersJapanese('ja', ['en-US'])).toBe(true)
+  })
+
+  it('follows the browser primary language when nothing is saved', () => {
+    expect(prefersJapanese(null, ['ja-JP', 'en'])).toBe(true)
+    expect(prefersJapanese(null, ['ja'])).toBe(true)
+    expect(prefersJapanese(null, ['en-US', 'ja'])).toBe(false)
+    expect(prefersJapanese(null, ['en'])).toBe(false)
+    expect(prefersJapanese(null, [])).toBe(false)
+  })
+
+  it('ignores unknown saved values', () => {
+    expect(prefersJapanese('fr', ['ja-JP'])).toBe(true)
+    expect(prefersJapanese('fr', ['en-US'])).toBe(false)
   })
 })
 

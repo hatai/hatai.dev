@@ -84,3 +84,21 @@ export function alternateLocalePath(locale: Locale, pathname: string): string {
 export function localeFromPath(pathname: string): Locale {
   return pathname === '/ja' || pathname.startsWith('/ja/') ? 'ja' : 'en'
 }
+
+/** localStorage key for the visitor's explicit language choice (LangSwitcher). */
+export const LANG_PREF_KEY = 'hatai-lang'
+
+/**
+ * Whether a visitor on an English page should be sent to the Japanese
+ * version. An explicit saved choice wins; otherwise the browser's primary
+ * language (the first entry of navigator.languages) decides.
+ */
+export function prefersJapanese(
+  savedPref: string | null,
+  languages: readonly string[],
+): boolean {
+  if (savedPref === 'en') return false
+  if (savedPref === 'ja') return true
+  const primary = (languages[0] ?? '').toLowerCase()
+  return primary === 'ja' || primary.startsWith('ja-')
+}

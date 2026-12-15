@@ -1,7 +1,13 @@
 import { createMemo } from 'solid-js'
 import { Link, useLocation } from '@tanstack/solid-router'
 import { getPost, getTranslation } from '../lib/posts'
-import { alternateLocalePath, localeFromPath, localePath, ui } from '../lib/i18n'
+import {
+  LANG_PREF_KEY,
+  alternateLocalePath,
+  localeFromPath,
+  localePath,
+  ui,
+} from '../lib/i18n'
 
 export function LangSwitcher() {
   const pathname = useLocation({ select: (location) => location.pathname })
@@ -31,6 +37,15 @@ export function LangSwitcher() {
     <Link
       to={target()}
       lang={other()}
+      onClick={() => {
+        // Remember the explicit choice so the language redirect (see
+        // lib/lang-redirect.ts) never overrides it on later visits.
+        try {
+          localStorage.setItem(LANG_PREF_KEY, other())
+        } catch {
+          // Storage unavailable (private mode etc.) — the switch still works.
+        }
+      }}
       class="rounded-md border border-line px-2.5 py-1 text-sm text-muted transition-colors hover:border-accent hover:text-accent"
     >
       {ui[locale()].langLabel}
