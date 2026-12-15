@@ -8,13 +8,17 @@ date: "2026-12-15"
 
 ## The problem
 
-I kept missing it when someone assigned me as a reviewer on GitHub.
+I develop locally with Claude Code, and at the same time I run Devin and Cursor in the cloud. That produces a lot of PRs.
 
-Back when we used Slack, GitHub's Scheduled Reminders covered this. Every review request arrived as a DM from the GitHub Slack app, and that is where I noticed it. We have since moved to Teams, and there is no official equivalent.
+Reviews of those PRs were painfully slow. I would post a message with a mention in Teams, and it would not get noticed. Or it got read once, filed under "later", and forgotten. My impression is that Teams mentions are simply easier to miss than Slack's were.
 
-What was left all depended on individual awareness. Go and check GitHub yourself. Use a browser with GitHub integration. In practice, people who did not notice kept not noticing, and requests piled up on the people who did.
+Back when we used Slack, GitHub's Scheduled Reminders covered this. Every review request arrived as a DM from the GitHub Slack app, and that is where people noticed it. We have since moved to Teams, and there is no official equivalent.
 
-Focus made it worse. Checking meant leaving Claude Code for a moment, which had been quietly bothering me too.
+The reverse direction had the same problem: people assigned as reviewers often never noticed. What was left all depended on individual awareness — go and check GitHub yourself, or use a browser with GitHub integration. In practice, requests piled up on the people who did notice. I receive a lot of requests myself, and I also catch myself sending requests only to the fast reviewers.
+
+Personally, I use Arc and its successor Dia, so I was on the side that notices quickly even without any new system. What bothered me was my own PRs waiting, and requests not circulating across the team.
+
+On the reviewing side, focus lowers the priority of checking, too. Having to leave Claude Code just to check had been quietly bothering me.
 
 We did have an n8n setup that posted review requests to Teams. But everyone's requests flowed into the same place, so it was noise. It never reminded anyone, and messages scrolled away fast.
 
@@ -30,19 +34,24 @@ Either way, the underlying structure — leaving Claude Code to go and fetch the
 
 I built a plugin with a Claude Code [Mod](https://code.claude.com/docs/en/plugins/mods/overview)[^mod] that surfaces review requests. It is distributed through an internal marketplace and enabled in the project settings, so everyone who opens this repository gets the same setup. Rolling it out took a single PR.
 
+Building it was not a struggle either. I had Claude Code write the Mod and it was done quickly, and rolling it out was just a project-settings change.
+
 The mechanism is deliberately simple.
 
 - Using each member's own gh credentials, it calls `gh api graphql` and fetches the review requests addressed to them and their teams. The interval is five minutes, and results are cached locally
 - Requests show up in the status line, a panel, and toasts. If at least one request is waiting when a session starts, the panel opens on its own. When a new personal assignment arrives mid-session, a toast appears
+- It also shows how long each request has been waiting
 - No LLM is involved. It only displays gh output, so results are deterministic and no tokens are consumed
+
+The point is that the display lives inside the Claude Code screen and never scrolls away. It is always there, in the screen everyone already uses to develop. The panel can be closed with the × button. Being seen and dismissed beats never being noticed at all. The plugin itself can be improved freely through PRs, so I will tune the balance as we use it.
 
 Because checks run every five minutes, a new request can take up to five minutes to appear. I traded immediacy for a simple mechanism.
 
 ## Where I drew the security line
 
-Allowing plugins from an internal marketplace needed one rule.
+Allowing plugins from an internal marketplace needed one written rule.
 
-Whether approval is required is decided not by whether code gets executed, but by where the data goes. On top of that, only reviewed plugins are allowed, listed by name. This plugin only talks to github.com and a holiday-data source, and the PR data it fetches is never sent into the model's context.
+Whether approval is required is decided not by whether code gets executed, but by where the data goes. On top of that, only reviewed plugins are allowed, listed by name. This plugin only talks to github.com and a holiday-data source, and the PR data it fetches is never sent into the model's context. That said, distribution runs through an internal private repository, and the rule itself never became a point of debate.
 
 ## Current status
 
