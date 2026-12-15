@@ -50,6 +50,30 @@ const pages = [
     'blog/dev-environment-muse-t3-mcp/architecture.svg',
     '<svg',
   ],
+  [
+    'blog/index.html',
+    'Fixing Missed Review Requests with a Claude Code Mod',
+  ],
+  [
+    'ja/blog/index.html',
+    'レビュー依頼に気づけない問題を Claude Code の Mod で解いた話',
+  ],
+  [
+    'blog/claude-code-mod-review-requests/index.html',
+    'Fixing Missed Review Requests with a Claude Code Mod',
+  ],
+  [
+    'ja/blog/claude-code-mod-review-requests/index.html',
+    'レビュー依頼に気づけない問題を Claude Code の Mod で解いた話',
+  ],
+  [
+    'blog/claude-code-mod-review-requests/index.html',
+    'class="footnotes"',
+  ],
+  [
+    'ja/blog/claude-code-mod-review-requests/index.html',
+    'class="footnotes"',
+  ],
   ['index.html', 'gitz'],
   ['ja/index.html', 'gitz'],
   ['404.html', 'Page not found'],
