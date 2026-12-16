@@ -13,6 +13,7 @@ import { Header } from '../components/Header'
 import { Footer } from '../components/Footer'
 import { NotFoundView } from '../components/NotFoundView'
 import { localeFromPath, ui } from '../lib/i18n'
+import { LANG_REDIRECT_SCRIPT } from '../lib/lang-redirect'
 import appCss from '../styles/app.css?url'
 
 export const Route = createRootRoute({
@@ -35,6 +36,7 @@ function RootDocument() {
   return (
     <html>
       <head>
+        <script innerHTML={LANG_REDIRECT_SCRIPT} />
         <HydrationScript />
         <HeadContent />
       </head>

@@ -84,6 +84,8 @@ const pages = [
   ],
   ['index.html', 'Pelway'],
   ['ja/index.html', 'Pelway'],
+  ['index.html', 'hatai-lang'],
+  ['ja/index.html', 'hatai-lang'],
   ['index.html', 'gitz'],
   ['ja/index.html', 'gitz'],
   ['404.html', 'Page not found'],
