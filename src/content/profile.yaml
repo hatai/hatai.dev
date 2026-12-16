@@ -56,7 +56,6 @@ skills:
       - Python
       - PHP
       - Java
-      - + Kotlin, C++11, Zig, Lua, Rust, Go, Elixir, Nim, Scala
   - category:
       en: Frontend
       ja: フロントエンド
@@ -65,16 +64,12 @@ skills:
       - React
       - Vue.js
       - Next.js
-      - Gatsby
       - Astro
       - TanStack Start
       - Solid Start
       - React Router v7
-      - React Admin
       - Svelte
       - Storybook
-      - jQuery
-      - Sass
   - category:
       en: Backend
       ja: バックエンド
@@ -85,10 +80,7 @@ skills:
       - FastAPI
       - Django
       - Spring Boot
-      - CakePHP
-      - FuelPHP
       - Ktor
-      - Phoenix
   - category:
       en: Databases
       ja: データベース
@@ -144,26 +136,14 @@ jobs:
         - 'Built the production LLM pipeline (Jan 2025 – Apr 2026). A FastAPI + LangChain v1/LangGraph multi-agent setup that extracts exam items, values, units, and judgments as structured data. Covers model switching (Claude, GPT, Gemini, Mistral), an async task queue (Taskiq + PostgreSQL), HMAC-signed webhooks, and JWT auth.'
         - 'Built the LLM evaluation stack. A dedicated CLI runs golden-dataset experiments on Langfuse (observation-, user-, and session-level scores, plus trace costs). Before switching defaults, shadow deployments compared candidate models on live traffic.'
         - 'Led a dedicated AI-OCR R&D phase (Oct 2024 – Oct 2025): evaluated models and approaches on real documents, then designed and built the production pipeline.'
-        - Health-checkup features on the main SaaS (300+ commits), including LLM-based ingestion of scanned checkup results.
-        - 'Designed a configurable rules engine for health conditions (e.g., metabolic syndrome criteria) that later features reused.'
         - 'Vue 2 → Vue 3 migration: eliminated hundreds of typing errors across shared components, fixtures, and GraphQL codegen layers (single PRs removing 273, 83, and 42 errors).'
-        - 'PII data masking for staging environments: audited the full masking policy and applied RFC 2606 reserved domains, credential redaction, and outbound-mail suppression.'
-        - 'Release engineering and observability for the OCR service: build-once CI/CD cut image builds from 17 minutes to under 5. Added automated rollback, Datadog APM dashboards, and retry instrumentation for queue workers.'
-        - 'Developer platform (2026): led a 9-part RSpec optimization of the Carely monorepo — CircleCI Gen2, test-suite splitting, and auto-rerun cut suite runtimes by up to ~40%.'
-        - 'Migrated frontend linting to type-aware oxlint and upgraded Bundler to 4.'
         - 'Engineering enablement: rolled out Claude Code workflows, Agent Skills and custom sub-agents, CLAUDE.md coding rules, Cursor Cloud Agent environments, and CI merge gates to the whole engineering team.'
       ja:
         - 本体SaaSとAI-OCRプラットフォームで計4,574コミット・851本のマージPR。LLM文書認識サービスでは主要エンジニアの一人として976コミット・116本を担当した。
         - '本番LLMパイプラインを構築した(2025年1月〜2026年4月)。FastAPI + LangChain v1/LangGraphのマルチエージェント構成で、健診項目・値・単位・判定を構造化して抽出。複数モデル(Claude、GPT、Gemini、Mistral)の切り替え、非同期タスクキュー(Taskiq + PostgreSQL)、HMAC署名付きWebhook、JWT認証までを含む。'
         - 'LLM評価基盤を構築。Langfuseでゴールデンデータセット実験(観測・ユーザー・セッション単位のスコア、トレースコスト)を回す専用CLIを作った。デフォルト切替前は、候補モデルを実トラフィックで比較するシャドウデプロイで判断した。'
         - AI OCRのR&D専任フェーズ(2024年10月〜2025年10月)を主導。実際のドキュメントでモデルと方式を評価し、その結果を本番パイプラインの設計・実装につなげた。
-        - '本体SaaSの健康診断機能を担当(300+コミット)。スキャンされた健診結果をLLMで取り込む機能を実装した。'
-        - '健康状態を判定する設定可能なルールエンジン(メタボリックシンドローム基準など)を設計。他の機能にも再利用された。'
         - 'Vue 2からVue 3への移行。共有コンポーネントやフィクスチャ、GraphQLコード生成層にまたがる数百件の型エラーを解消した(単一PRで273件、83件、42件の削減)。'
-        - 'ステージング環境のPIIデータマスキング。マスキングポリシー全体を監査し、RFC 2606の予約ドメイン、認証情報のリダクション、送信メールの抑制を適用した。'
-        - 'OCRサービスのリリースエンジニアリングと監視。build-once CI/CDでイメージビルドを17分から5分未満に短縮し、自動ロールバック、Datadog APMダッシュボード、キューワーカーのリトライ計装を整えた。'
-        - '開発基盤(2026年)。CarelyモノリスのRSpec高速化を9分割のプロジェクトとして主導し、CircleCI Gen2への移行とテスト分割、自動リランでスイート実行時間を最大約40%短縮した。'
-        - 'フロントエンドのlintをtype-awareなoxlintへ移行し、Bundlerを4にアップグレードした。'
         - 'エンジニアリング支援。Claude Codeワークフロー、Agent Skills、カスタムサブエージェント、CLAUDE.mdのコーディングルール、Cursor Cloud Agent環境、CIマージゲートを開発チーム全体に展開した。'
   - company:
       en: Legalscape (legal-tech SaaS)
@@ -259,6 +239,15 @@ projects:
       ja: 独立系のビジネスチャット。AIの同僚は身分を開示し、役割を持ってチャンネルに参加する。承認は承認者を定めたうえで内容に固定され、データは国内に閉じて、外部モデルとはLLMゲートウェイ経由でのみつながる。開発自体も、マルチエージェントの開発フローで進めている。
     url: https://github.com/hatai/Pelway
     stack: Rust · TypeScript
+  - name: hatai.dev
+    tagline:
+      en: This site — a static bilingual portfolio and blog
+      ja: このサイト。静的な二言語ポートフォリオ兼ブログ
+    description:
+      en: Built with TanStack Solid Start and prerendered to static HTML on Cloudflare Pages. Posts are Markdown files rendered at build time with TanStack Markdown and TanStack Highlight, and visitors whose browser prefers Japanese are guided to the Japanese pages.
+      ja: TanStack Solid Startで作り、Cloudflare Pagesに静的HTMLとしてプリレンダリングしている。記事はMarkdownファイルをビルド時にTanStack MarkdownとTanStack Highlightでレンダリングし、ブラウザの言語設定が日本語の訪問者は日本語ページに案内する。
+    url: https://github.com/hatai/hatai.dev
+    stack: TanStack Solid Start · Cloudflare Pages
   - name: gitz
     tagline:
       en: A terminal git TUI in Zig, aiming for JetBrains-grade interaction
@@ -268,48 +257,3 @@ projects:
       ja: Changes/Diff/Commitの3ペインで構成されるgit TUI。ログビューのコンテキストメニューからrevert、cherry-pick、reset、tag、branch、compareを操作できる。380以上のコミットを重ねて個人開発中。
     url: https://github.com/hatai/gitz
     stack: Zig 0.16 · zigzag
-  - name: Mortgage Loan Simulator
-    tagline:
-      en: 'Japan-market mortgage simulator: variable-rate scenarios and the 2026 tax-deduction rules'
-      ja: 変動金利シナリオと2026年版住宅ローン減税に対応した日本向けローンシミュレーター
-    description:
-      en: Simulates variable-rate repayment scenarios, the 2026 mortgage-interest tax deduction, and early-repayment planning for the Japanese market. Built with TanStack Start + React 19, Tailwind v4, shadcn/ui, Recharts, Zod, TanStack Form, and Cloudflare Workers.
-      ja: 変動金利の返済シミュレーション、2026年版住宅ローン控除、繰上返済計画に対応した日本向けツール。TanStack Start + React 19、Tailwind v4、shadcn/ui、Recharts、Zod、TanStack Form、Cloudflare Workersで構築。
-    url: https://github.com/hatai/mortgage-loan-simulator
-    stack: TanStack Start · React 19 · Cloudflare Workers
-  - name: Veritra
-    tagline:
-      en: Generates test cases from requirements and viewpoints
-      ja: 要件・観点からテストケースを生成するテスト設計ツール
-    description:
-      en: A test-design web app that generates test cases from requirements and analysis viewpoints — viewpoints defined per feature become reusable design assets. Built on Node.js 22, pnpm, libSQL, and Cloudflare Workers, with a test suite and CI lint.
-      ja: 要件と分析観点からテストケースを生成するテスト設計Webアプリ。機能ごとに定義した観点は、再利用できるテスト設計資産になる。Node.js 22、pnpm、libSQL、Cloudflare Workersで構築し、テストスイートとCI lintを備える。
-    url: https://github.com/hatai/veritra
-    stack: Node.js 22 · libSQL · Cloudflare Workers
-  - name: jobcan-chrome-ext
-    tagline:
-      en: Chrome extension improving a time-tracking system's UX
-      ja: 勤怠システムのUXを改善するChrome拡張
-    description:
-      en: 'A Chrome extension that improves a time-tracking system''s work-hour entry screen: reload prevention, month persistence, and continuous batch input.'
-      ja: 勤怠管理システムの工数入力画面のUXを改善するChrome拡張。リロード防止、月次の状態維持、連続した一括入力に対応する。
-    url: https://github.com/hatai/jobcan-chrome-ext
-    stack: Chrome Extension
-  - name: codex-plugin-cc
-    tagline:
-      en: Call Codex from Claude Code for code review and task delegation
-      ja: Claude CodeからCodexを呼び出してコードレビュー・タスク委譲
-    description:
-      en: 'A fork of AI-agent tooling: call Codex from Claude Code to review code or delegate tasks — a second-opinion reviewer inside the coding-agent workflow.'
-      ja: 'AIエージェントツールのフォークとカスタマイズ。Claude CodeからCodexを呼び出してコードレビューやタスク委譲を行い、エージェントのワークフロー内でセカンドオピニオンとして働かせる。'
-    url: https://github.com/hatai/codex-plugin-cc
-    stack: Claude Code · Codex
-  - name: cline-kanban
-    tagline:
-      en: Run multiple CLI coding agents in parallel from a local web app
-      ja: ローカルWebアプリから複数のCLIコーディングエージェントを並列実行
-    description:
-      en: 'A fork of AI-agent tooling: a local kanban web app that runs multiple CLI coding agents in parallel, orchestrating agents across tasks.'
-      ja: 'AIエージェントツールのフォークとカスタマイズ。ローカルのかんばんWebアプリからCLIコーディングエージェントを並列で動かし、複数エージェントをタスク横断で編成する。'
-    url: https://github.com/hatai/cline-kanban
-    stack: CLI coding agents · Web

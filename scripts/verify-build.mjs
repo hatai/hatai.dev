@@ -84,6 +84,8 @@ const pages = [
   ],
   ['index.html', 'Pelway'],
   ['ja/index.html', 'Pelway'],
+  ['index.html', 'Fixing Missed Review Requests with a Claude Code Mod'],
+  ['ja/index.html', 'レビュー依頼に気づけない問題を Claude Code の Mod で解いた話'],
   ['index.html', 'gitz'],
   ['ja/index.html', 'gitz'],
   ['404.html', 'Page not found'],
