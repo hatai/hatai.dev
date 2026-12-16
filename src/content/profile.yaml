@@ -189,7 +189,7 @@ jobs:
         - リアルタイム動画配信(Next.js + Kotlin/Ktor)、WebガチャとWeb投票(Next.js + Rails)、コンタクトセンター向けチャットツール(Next.js + Twilio)を短期スケジュールでリリース。重大なバグは出なかった。
   - company:
       en: Silicon Studio
-      ja: シリコンスタジオ
+      ja: シリコンスタジオ株式会社
     role:
       en: C++ Engineer
       ja: C++エンジニア
@@ -209,7 +209,7 @@ jobs:
         - 'ドライビングシミュレータの描画を改善。内製レンダリングエンジンのリアルタイムシーンに、車両テレメトリ(速度・操舵角)を反映させた。'
   - company:
       en: Network21 / Digital Hearts
-      ja: Network21 / デジタルハーツ
+      ja: 株式会社Network21 / 株式会社デジタルハーツ
     role:
       en: Software Engineer
       ja: ソフトウェアエンジニア
