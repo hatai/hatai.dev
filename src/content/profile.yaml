@@ -14,22 +14,22 @@ availability:
   en: Available 20–30 hrs/week as an independent contractor · Remote · Japan (JST)
   ja: 独立契約(業務委託)で週20〜30時間対応可能 · リモート · 日本(JST)
 summary:
-  en: 'Full-stack engineer who has spent 10 years building production web services, centered on healthcare SaaS — including POS, video streaming, and reservation platforms. Now a tech lead covering everything from design and implementation to CI/CD, and shipped LLM document extraction together with its evaluation stack to production. Uses coding agents such as Claude Code, Codex, and Devin every day, and is also working on development workflows that orchestrate multiple agents.'
-  ja: ヘルスケアSaaSを中心に、POS、動画配信、予約プラットフォームなど、本番のWebサービスを10年作ってきたフルスタックエンジニア。いまはテックリードとして設計から実装、CI/CDまでを担い、LLMの文書抽出と評価基盤を本番投入した。Claude CodeやCodex、Devinといったコーディングエージェントを毎日使い、複数エージェントを束ねる開発フローの構築にも取り組んでいる。
+  en: 'Full-stack engineer, 10 years building production web services — healthcare SaaS at the center, plus POS, video streaming, and reservation platforms. As a tech lead I cover everything from design and implementation to CI/CD, and I shipped an LLM document-extraction service and its evaluation stack to production. Coding agents (Claude Code, Codex, Devin) are my everyday tools. I work on both sides of them: using them, and building multi-agent workflows where agents implement and review each other''s work under human-set gates.'
+  ja: ヘルスケアSaaSを中心に、POS、動画配信、予約プラットフォームなど、本番のWebサービスを10年作ってきたフルスタックエンジニア。テックリードとして設計から実装、CI/CDまでを担い、LLMの文書抽出サービスとその評価基盤を本番投入した。Claude Code、Codex、Devinといったコーディングエージェントは日常の道具。使う側にとどまらず、複数のエージェントに実装とレビューを担わせ、人間がゲートで方向づける開発フローを作る側でもある。
 highlights:
   en:
     - Shipped LLM document extraction to production at a healthcare SaaS, replacing a legacy OCR pipeline with much higher accuracy. FastAPI + LangChain v1/LangGraph multi-agent setup with switchable models (Claude, GPT, Gemini, Mistral).
     - 'Built the LLM evaluation stack: a dedicated CLI for golden-dataset experiments on Langfuse (scores, trace costs), and shadow deployments that compared candidate models on live traffic before switching defaults.'
     - 'Release engineering: rebuilt CI/CD around a build-once model and cut image builds from 17 minutes to under 5. Added automated rollback and reusable deploy workflows for QA/staging/prod.'
     - 'Test infrastructure: led a 9-part RSpec optimization on a 100k+-commit Rails/Vue monorepo. CircleCI Gen2, test-suite splitting, and auto-rerun cut suite runtimes by up to ~40%.'
-    - Daily production user of Claude Code, Cursor, GitHub Copilot, Codex, and Devin — reviewing and fixing AI-generated code is part of normal work. Packaged the know-how into agent skills (LangChain, Langfuse, FastAPI, Terraform, optimize-rspec) and custom sub-agents for the engineering team.
+    - 'Multi-agent development workflows: built a gated flow where agents draft designs, implement, and review each other — humans keep direction and final approval. It has carried a personal product through 514 issues and 342 merged PRs (as of the end of November 2026). At work, packaged the know-how into agent skills (LangChain, Langfuse, FastAPI, Terraform, optimize-rspec) and custom sub-agents for the engineering team.'
     - 'Spec-driven development: write thorough design docs and context first, so coding agents produce the intended result on the first pass.'
   ja:
     - ヘルスケアSaaSでLLM文書抽出を本番投入。既存OCRパイプラインを置き換え、精度を大幅に向上させた。FastAPI + LangChain v1/LangGraphのマルチエージェント構成で、複数モデル(Claude、GPT、Gemini、Mistral)を切り替えられる。
     - 'LLM評価基盤を構築。Langfuseのゴールデンデータセット実験(スコア・トレースコスト)を回す専用CLIを整備し、デフォルト切替前に候補モデルを実トラフィックで比較するシャドウデプロイを運用した。'
     - 'リリースエンジニアリング。CI/CDをbuild-onceモデルに作り替え、イメージビルドを17分から5分未満に短縮。自動ロールバックと再利用可能なデプロイワークフロー(QA/staging/prod)も整備した。'
     - 'テスト基盤。10万コミット超のRails/Vueモノリスで、9分割のRSpec高速化プロジェクトを主導。CircleCI Gen2への移行とテスト分割、自動リランでスイート実行時間を最大約40%短縮した。'
-    - Claude Code、Cursor、GitHub Copilot、Codex、Devinを業務で毎日使い、AI生成コードのレビューと修正を日常業務にしている。ノウハウはエージェントスキル(LangChain、Langfuse、FastAPI、Terraform、optimize-rspec)とカスタムサブエージェントにまとめ、開発チームに展開した。
+    - 'マルチエージェント開発フロー。エージェントが設計・実装・レビューを担い、人間が方向づけと最終承認を持つゲート式のフローを構築し、個人プロダクトでIssue 514件・マージPR 342件を回してきた(2026年11月末時点)。仕事でも、ノウハウをエージェントスキル(LangChain、Langfuse、FastAPI、Terraform、optimize-rspec)とカスタムサブエージェントにまとめ、開発チームに展開した。'
     - 'スペック駆動開発。設計ドキュメントとコンテキストを十分に書いてから実装させることで、コーディングエージェントが一度で意図した成果物を出せる状態を作る。'
 skills:
   - category:
@@ -250,6 +250,15 @@ jobs:
         - メインプログラマとして、クロスサイトリクエスト脆弱性を検出するWebスクレイピングツールを構築。新規事業として立ち上がり、初期から大きな収益を上げた。
         - 'グループ親会社のデジタルハーツ(テストサービス企業)で、5名チームの一員としてテスト自動化(Java/Selenium)を開発した(2017〜2018年)。'
 projects:
+  - name: Pelway
+    tagline:
+      en: A business chat where humans and role-holding AI coworkers work in the same channel
+      ja: 人間と、役割を持つAIの同僚が同じチャンネルで働くビジネスチャット
+    description:
+      en: An independent business chat service. AI coworkers join channels with disclosed identities and defined roles; approvals are bound to fixed content with designated approvers, and data stays in Japan behind an LLM gateway. The product itself is developed with a multi-agent workflow.
+      ja: 独立系のビジネスチャット。AIの同僚は身分を開示し、役割を持ってチャンネルに参加する。承認は承認者を定めたうえで内容に固定され、データは国内に閉じて、外部モデルとはLLMゲートウェイ経由でのみつながる。開発自体も、マルチエージェントの開発フローで進めている。
+    url: https://github.com/hatai/Pelway
+    stack: Rust · TypeScript
   - name: gitz
     tagline:
       en: A terminal git TUI in Zig, aiming for JetBrains-grade interaction

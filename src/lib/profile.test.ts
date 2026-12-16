@@ -42,7 +42,7 @@ describe('profile', () => {
   })
 
   it('lists personal projects with both locales populated', () => {
-    expect(profile.projects).toHaveLength(6)
+    expect(profile.projects).toHaveLength(7)
     expect(profile.projects.map((project) => project.name)).toContain('gitz')
     for (const project of profile.projects) {
       expect(project.url).toMatch(/^https:\/\/github\.com\/hatai\//)

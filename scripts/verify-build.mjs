@@ -82,6 +82,8 @@ const pages = [
     'ja/blog/claude-code-mod-review-requests/index.html',
     'class="tm-code"',
   ],
+  ['index.html', 'Pelway'],
+  ['ja/index.html', 'Pelway'],
   ['index.html', 'gitz'],
   ['ja/index.html', 'gitz'],
   ['404.html', 'Page not found'],
