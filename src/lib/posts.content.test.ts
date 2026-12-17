@@ -4,6 +4,7 @@ import { getPost, getPosts, getTranslation, parsePostFile, posts } from './posts
 const FIRST_SLUG = 'why-i-built-this-site-with-tanstack-solid-start'
 const SECOND_SLUG = 'dev-environment-muse-t3-mcp'
 const THIRD_SLUG = 'claude-code-mod-review-requests'
+const FOURTH_SLUG = 'immurok-ik-1-clamshell-fingerprint-key'
 
 describe('blog content', () => {
   it('names the file when YAML frontmatter fails to parse', () => {
@@ -16,21 +17,21 @@ describe('blog content', () => {
   })
 
   it('parses all shipped posts without errors', () => {
-    expect(posts).toHaveLength(6)
+    expect(posts).toHaveLength(8)
   })
   it('exposes both posts per language, newest first', () => {
     const en = getPosts('en')
     const ja = getPosts('ja')
-    expect(en).toHaveLength(3)
-    expect(ja).toHaveLength(3)
-    expect(en.map((p) => p.slug)).toEqual([THIRD_SLUG, SECOND_SLUG, FIRST_SLUG])
-    expect(ja.map((p) => p.slug)).toEqual([THIRD_SLUG, SECOND_SLUG, FIRST_SLUG])
+    expect(en).toHaveLength(4)
+    expect(ja).toHaveLength(4)
+    expect(en.map((p) => p.slug)).toEqual([FOURTH_SLUG, THIRD_SLUG, SECOND_SLUG, FIRST_SLUG])
+    expect(ja.map((p) => p.slug)).toEqual([FOURTH_SLUG, THIRD_SLUG, SECOND_SLUG, FIRST_SLUG])
     for (const post of en) expect(post.lang).toBe('en')
     for (const post of ja) expect(post.lang).toBe('ja')
   })
 
   it('links each pair as translations in both directions', () => {
-    for (const slug of [FIRST_SLUG, SECOND_SLUG, THIRD_SLUG]) {
+    for (const slug of [FIRST_SLUG, SECOND_SLUG, THIRD_SLUG, FOURTH_SLUG]) {
       const en = getPost('en', slug)!
       const ja = getPost('ja', slug)!
       expect(getTranslation(en)).toBe(ja)
