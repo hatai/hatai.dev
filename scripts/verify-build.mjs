@@ -96,6 +96,14 @@ const pages = [
   ],
   [
     'ja/blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
+    'class="link-card"',
+  ],
+  [
+    'ja/blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
+    'immurok IK-1: Wireless Fingerprint Key for Mac, Windows &amp; Linux | US$69',
+  ],
+  [
+    'ja/blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
     'og:image" content="https://hatai.dev/blog/immurok-ik-1-clamshell-fingerprint-key/desk.jpg',
   ],
   [

@@ -15,6 +15,8 @@ When your MacBook lives in clamshell mode — lid closed, external display and k
 
 What ended the loop for me was the [immurok IK-1](https://immurok.com/ik-1/), a wireless fingerprint key I backed on Kickstarter. I have been using it for a while now and like it a lot, so here it is.
 
+https://immurok.com/ik-1/
+
 ## All I wanted was the Touch ID part
 
 The obvious fix is a Magic Keyboard with Touch ID. But I use a split keyboard, so replacing the keyboard was never on the table.
@@ -59,6 +61,8 @@ brew install --cask immurok/tap/immurok
 ```
 
 It is the maker's official tap and installs the same signed package as the direct download — the app, the `imk` CLI, and the PAM module in one go. I enrolled two fingerprints: my right index and middle fingers. The app supports Japanese out of the box, and its explanations are simple and clear. The paper manual is English only, but the English is gentle and the diagrams are good, so you can set it up by feel.
+
+https://github.com/immurok/homebrew-tap
 
 Out of the box, the first impression was how light and small it is. The finish is properly done, too — nothing about it feels cheap. Being wireless, it can sit anywhere; mine currently lives on top of the monitor stand.
 

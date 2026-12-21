@@ -1,0 +1,12 @@
+{
+  "https://immurok.com/ik-1/": {
+    "title": "immurok IK-1: Wireless Fingerprint Key for Mac, Windows & Linux | US$69",
+    "description": "Buy the immurok IK-1, a standalone Bluetooth fingerprint key. One touch unlocks your screen, approves sudo and admin prompts, signs SSH and Git, and unlocks 1Password or Bitwarden on macOS, Windows and Linux. US$69, no subscription. Pre-order: not in stock, orders placed now ship in about 30 days.",
+    "image": "https://immurok.com/img/device-in-hand-1920.webp"
+  },
+  "https://github.com/immurok/homebrew-tap": {
+    "title": "GitHub - immurok/homebrew-tap: Homebrew tap for immurok: brew install --cask immurok/tap/immurok",
+    "description": "Homebrew tap for immurok: brew install --cask immurok/tap/immurok - immurok/homebrew-tap",
+    "image": "https://opengraph.githubassets.com/574c3777123afad2e6744eeefbed0517ca013d4d46dd699fe148a573578151b0/immurok/homebrew-tap"
+  }
+}
