@@ -75,6 +75,14 @@ const pages = [
     'immurok-ik-1-clamshell-fingerprint-key/official-in-hand.webp',
   ],
   [
+    'blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
+    'immurok-ik-1-clamshell-fingerprint-key/official-header.webp',
+  ],
+  [
+    'ja/blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
+    'immurok-ik-1-clamshell-fingerprint-key/official-header.webp',
+  ],
+  [
     'ja/blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
     'immurok-ik-1-clamshell-fingerprint-key/official-agent-flow.webp',
   ],
