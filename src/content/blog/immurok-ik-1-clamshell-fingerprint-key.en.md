@@ -52,7 +52,13 @@ It sits next to a security key like a YubiKey rather than replacing one.
 ## Using it: three times a day, and every time counts
 
 
-Getting started was almost anticlimactically easy: install the official app, pair by following the on-screen steps, enroll your fingerprints, and you're done. I enrolled two fingerprints: my right index and middle fingers. The app supports Japanese out of the box, and its explanations are simple and clear. The paper manual is English only, but the English is gentle and the diagrams are good, so you can set it up by feel.
+Getting started was almost anticlimactically easy: install the official app, pair by following the on-screen steps, enroll your fingerprints, and you're done. On a Mac you can also install it with Homebrew:
+
+```shell
+brew install --cask immurok/tap/immurok
+```
+
+It is the maker's official tap and installs the same signed package as the direct download — the app, the `imk` CLI, and the PAM module in one go. I enrolled two fingerprints: my right index and middle fingers. The app supports Japanese out of the box, and its explanations are simple and clear. The paper manual is English only, but the English is gentle and the diagrams are good, so you can set it up by feel.
 
 Out of the box, the first impression was how light and small it is. The finish is properly done, too — nothing about it feels cheap. Being wireless, it can sit anywhere; mine currently lives on top of the monitor stand.
 
