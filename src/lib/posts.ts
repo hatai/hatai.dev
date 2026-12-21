@@ -2,6 +2,53 @@ import { renderHtml } from '@tanstack/markdown/html'
 import { load as loadYaml } from 'js-yaml'
 import { highlightMarkdownCode } from './highlight'
 import type { Locale } from './i18n'
+import ogEmbeds from '../content/og-embeds.json'
+
+export interface OgEmbed {
+  title: string
+  description?: string
+  image?: string
+}
+
+const ogCache = ogEmbeds as Record<string, OgEmbed>
+
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
+/**
+ * A paragraph that is exactly one bare URL — https://example.com/page — is
+ * rendered as a link card (title / description / image) when OG metadata for
+ * the URL is in the cache (src/content/og-embeds.json, refreshed by
+ * scripts/fetch-og.mjs at build time). Uncached URLs stay plain text.
+ */
+export function withLinkCards(html: string, cache: Record<string, OgEmbed>): string {
+  return html.replace(/<p>(https?:\/\/[^\s<]+)<\/p>/g, (whole, url: string) => {
+    const embed = cache[url]
+    if (!embed) return whole
+    let host = url
+    try {
+      host = new URL(url).hostname
+    } catch {
+      /* keep the raw URL as the label */
+    }
+    const img = embed.image
+      ? `<img class="link-card-img" src="${escapeHtml(embed.image)}" alt="" loading="lazy">`
+      : ''
+    const desc = embed.description
+      ? `<span class="link-card-desc">${escapeHtml(embed.description)}</span>`
+      : ''
+    return (
+      `<figure class="link-card"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">` +
+      `<span class="link-card-main"><span class="link-card-title">${escapeHtml(embed.title)}</span>${desc}` +
+      `<span class="link-card-host">${escapeHtml(host)}</span></span>${img}</a></figure>`
+    )
+  })
+}
 
 export interface Post {
   slug: string
@@ -66,8 +113,9 @@ export function parsePostFile(name: string, source: string): Post {
     throw new Error(`frontmatter "date" must be YYYY-MM-DD: ${name}`)
   }
 
-  const html = withImageCaptions(
-    renderHtml(sourceMatch[2], { highlighter: highlightMarkdownCode }),
+  const html = withLinkCards(
+    withImageCaptions(renderHtml(sourceMatch[2], { highlighter: highlightMarkdownCode })),
+    ogCache,
   )
   return {
     slug: fileNameMatch[1],

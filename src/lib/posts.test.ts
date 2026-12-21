@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parsePostFile } from './posts'
+import { parsePostFile, withLinkCards } from './posts'
 
 const EN_POST = `---
 title: Hello World
@@ -76,6 +76,26 @@ describe('parsePostFile', () => {
       `---\ntitle: t\ndate: 2026-01-01\n---\n\n![diagram](/d.svg)\n`,
     )
     expect(svgOnly.image).toBe('/og-default.png')
+  })
+
+  it('renders a bare-URL paragraph as a link card when OG metadata is cached', () => {
+    const html = withLinkCards('<p>https://example.com/page</p>', {
+      'https://example.com/page': {
+        title: 'Example <Title>',
+        description: 'A description',
+        image: 'https://example.com/og.png',
+      },
+    })
+    expect(html).toContain('<figure class="link-card">')
+    expect(html).toContain('Example &lt;Title&gt;')
+    expect(html).toContain('A description')
+    expect(html).toContain('src="https://example.com/og.png"')
+    expect(html).toContain('>example.com</span>')
+  })
+
+  it('leaves bare-URL paragraphs without cached metadata untouched', () => {
+    const html = '<p>https://unknown.example.com/page</p>'
+    expect(withLinkCards(html, {})).toBe(html)
   })
 
   it('honors an explicit translationKey', () => {
