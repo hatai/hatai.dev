@@ -60,8 +60,22 @@ export function parsePostFile(name: string, source: string): Post {
     title: data.title,
     description: typeof data.description === 'string' ? data.description : '',
     date: data.date,
-    html: renderHtml(sourceMatch[2], { highlighter: highlightMarkdownCode }),
+    html: withImageCaptions(renderHtml(sourceMatch[2], { highlighter: highlightMarkdownCode })),
   }
+}
+
+/**
+ * Images written with a Markdown title — ![alt](src "caption") — are rendered
+ * as a <figure> with a visible <figcaption> instead of a plain <p><img>.
+ * Images without a title are left untouched.
+ */
+export function withImageCaptions(html: string): string {
+  return html.replace(/<p><img([^>]*)><\/p>/g, (whole, attrs: string) => {
+    const titleMatch = /\s+title="([^"]*)"/.exec(attrs)
+    if (!titleMatch) return whole
+    const imgAttrs = attrs.replace(/\s+title="[^"]*"/, '')
+    return `<figure><img${imgAttrs}><figcaption>${titleMatch[1]}</figcaption></figure>`
+  })
 }
 
 const rawModules = import.meta.glob('../content/blog/*.md', {

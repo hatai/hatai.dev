@@ -79,6 +79,22 @@ const pages = [
     'immurok-ik-1-clamshell-fingerprint-key/official-agent-flow.webp',
   ],
   [
+    'ja/blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
+    '<figcaption>筆者のデスク上の IK-1（キーボードとトラックボールの間）</figcaption>',
+  ],
+  [
+    'blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
+    '<figcaption>The IK-1 on my desk, between the keyboard and the trackball</figcaption>',
+  ],
+  [
+    'ja/blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
+    '— 出典：immurok 公式サイト FAQ',
+  ],
+  [
+    'ja/blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
+    'install --cask immurok/tap/immurok',
+  ],
+  [
     'blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
     'class="footnotes"',
   ],

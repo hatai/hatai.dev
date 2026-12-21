@@ -65,6 +65,11 @@
   --tw-prose-pre-code: var(--fg);
 }
 
+/* Image captions (figures generated from Markdown image titles in posts.ts) */
+.prose figcaption {
+  text-align: center;
+}
+
 /* TanStack Highlight theme (GitHub Light / GitHub Dark), generated with
    createThemeCss / createThemeRule from @tanstack/highlight/theme.
    Dark follows the site-wide prefers-color-scheme convention. */

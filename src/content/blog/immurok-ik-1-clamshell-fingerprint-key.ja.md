@@ -6,7 +6,7 @@ date: "2026-12-18"
 
 > この記事は、AI が下書きを作成し、人間（筆者）が内容の確認と修正を行ったものです。
 
-![筆者のデスク上の immurok IK-1（キーボードとトラックボールの間）](/blog/immurok-ik-1-clamshell-fingerprint-key/desk.jpg)
+![筆者のデスク上の immurok IK-1（キーボードとトラックボールの間）](/blog/immurok-ik-1-clamshell-fingerprint-key/desk.jpg "筆者のデスク上の IK-1（キーボードとトラックボールの間）")
 
 
 席を外して戻ってくる。画面はロックされている。パスワードを打つ。コーヒーを淹れて戻ってくる。またロックされている。またパスワードを打つ。
@@ -31,7 +31,7 @@ MacBook をクラムシェル（蓋を閉じて外部ディスプレイにつな
 
 接続は Bluetooth LE で、パソコンとは 2 台までペアリングできます。バッテリーは 110 mAh で、充電は USB-C（充電専用で、データは通りません）。公式には 1 回の充電で 1 か月以上持つとされています。指紋センサーは静電容量式で、照合は 500 ms 未満、登録は最大 5 件まで。対応 OS は macOS 13 以降、Windows 10/11、主要な Linux ディストリビューションです。
 
-![手のひらに乗せた immurok IK-1（画像：immurok 公式サイト）](/blog/immurok-ik-1-clamshell-fingerprint-key/official-in-hand.webp)
+![手のひらに乗せた immurok IK-1（画像：immurok 公式サイト）](/blog/immurok-ik-1-clamshell-fingerprint-key/official-in-hand.webp "手のひらに乗せた IK-1（画像：immurok 公式サイト）")
 
 ## 仕組み：指紋は外に出ない
 
@@ -44,14 +44,21 @@ Mac では、メニューバーアプリが中心になって動きます。sudo
 1 つだけ先に言っておくと、IK-1 は FIDO やパスキーのデバイスではありません。Web サイトへのログインには使えません。メーカーも FAQ ではっきりそう書いています。
 
 > A YubiKey and passkeys prove who you are to a website. immurok removes password friction on the machine in front of you: screen unlock, sudo, admin prompts, SSH and Git signing.
-> （immurok 公式サイトの FAQ より）
+>
+> — 出典：immurok 公式サイト FAQ
 
 住み分けとしては、YubiKey のようなセキュリティキーと競合するものではなく、併用する位置づけです。
 
 ## 使ってみて：1 日 3 回、でも確実に楽
 
 
-セットアップは簡単でした。登録したのは右手の人差し指と中指の 2 本。公式アプリは最初から日本語対応で、説明もシンプルで分かりやすい。紙の説明書は英語だけですが、優しい英語で図もいいので、フィーリングで進められます。
+導入は拍子抜けするくらい簡単でした。公式アプリを入れて、画面の案内に沿ってペアリングして、指紋を登録したら、もう使えます。Mac なら Homebrew でも入れられます。
+
+```shell
+brew install --cask immurok/tap/immurok
+```
+
+メーカー公式の tap で、配布されている署名済みパッケージと同じものが入ります。アプリ本体に `imk` コマンドと PAM モジュールまで一式そろうので、ターミナル派はこっちが早いです。登録したのは右手の人差し指と中指の 2 本。アプリは最初から日本語対応で、説明もシンプルで分かりやすい。紙の説明書は英語だけですが、優しい英語で図もいいので、フィーリングで進められます。
 
 箱から出した第一印象は「軽い、小さい」。塗装もしっかりしていて、安っぽい感じはしません。置き場所はワイヤレスなので自由で、今はモニタースタンドの上に置いています。
 
@@ -68,11 +75,12 @@ Mac では、メニューバーアプリが中心になって動きます。sudo
 IK-1 には、まだ使っていない機能がもう 1 つあります。AI コーディングエージェント向けの指紋ゲートです。メーカーの説明ページの一文が、この機能をよく表しています。
 
 > Agents do not have fingers, which turns out to be the useful part.
-> （immurok 公式サイトより）
+>
+> — 出典：immurok 公式サイト
 
 エージェントには指がありません。だから「指を置く」という行為が、そのまま人間の関与の証明になる、というわけです。
 
-![AI エージェントの指紋ゲートの流れ（画像：immurok 公式サイト）](/blog/immurok-ik-1-clamshell-fingerprint-key/official-agent-flow.webp)
+![AI エージェントの指紋ゲートの流れ（画像：immurok 公式サイト）](/blog/immurok-ik-1-clamshell-fingerprint-key/official-agent-flow.webp "AI エージェントの指紋ゲートの流れ（画像：immurok 公式サイト）")
 
 仕組みはシンプルで、特権コマンドを `imk run --agent --` で包むだけです。
 
