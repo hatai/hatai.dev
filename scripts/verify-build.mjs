@@ -92,7 +92,7 @@ const pages = [
   ],
   [
     'ja/blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
-    'brew install --cask immurok/tap/immurok',
+    'install --cask immurok/tap/immurok',
   ],
   [
     'blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
