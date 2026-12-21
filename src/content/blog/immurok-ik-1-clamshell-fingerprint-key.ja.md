@@ -6,7 +6,7 @@ date: "2026-12-18"
 
 > この記事は、AI が下書きを作成し、人間（筆者）が内容の確認と修正を行ったものです。
 
-![Mac とキーボードのあるデスクに置かれた immurok IK-1（画像：immurok 公式サイト）](/blog/immurok-ik-1-clamshell-fingerprint-key/official-header.webp)
+![キーボードの脇に置かれた immurok IK-1（画像：immurok 公式サイト）](/blog/immurok-ik-1-clamshell-fingerprint-key/official-header.webp)
 
 席を外して戻ってくる。画面はロックされている。パスワードを打つ。コーヒーを淹れて戻ってくる。またロックされている。またパスワードを打つ。
 

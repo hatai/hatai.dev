@@ -6,7 +6,7 @@ date: "2026-12-18"
 
 > This article was drafted by AI and reviewed and edited by the author.
 
-![The immurok IK-1 on a desk with a Mac and a keyboard (image: immurok official site)](/blog/immurok-ik-1-clamshell-fingerprint-key/official-header.webp)
+![The immurok IK-1 next to a keyboard (image: immurok official site)](/blog/immurok-ik-1-clamshell-fingerprint-key/official-header.webp)
 
 You come back to your desk. The screen is locked. You type your password. You go make coffee, come back, and it is locked again. Password again.
 
