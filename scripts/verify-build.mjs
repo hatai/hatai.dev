@@ -52,6 +52,42 @@ const pages = [
   ],
   [
     'blog/index.html',
+    'Fixing the Clamshell Touch ID Problem with the immurok IK-1 Wireless Fingerprint Key',
+  ],
+  [
+    'ja/blog/index.html',
+    'クラムシェルで指紋認証が使えない問題を、ワイヤレス指紋キー immurok IK-1 で解いた話',
+  ],
+  [
+    'blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
+    'Fixing the Clamshell Touch ID Problem with the immurok IK-1 Wireless Fingerprint Key',
+  ],
+  [
+    'ja/blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
+    'クラムシェルで指紋認証が使えない問題を、ワイヤレス指紋キー immurok IK-1 で解いた話',
+  ],
+  [
+    'blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
+    'immurok-ik-1-clamshell-fingerprint-key/desk.jpg',
+  ],
+  [
+    'blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
+    'immurok-ik-1-clamshell-fingerprint-key/official-in-hand.webp',
+  ],
+  [
+    'ja/blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
+    'immurok-ik-1-clamshell-fingerprint-key/official-agent-flow.webp',
+  ],
+  [
+    'blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
+    'class="footnotes"',
+  ],
+  [
+    'blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
+    'class="tm-code"',
+  ],
+  [
+    'blog/index.html',
     'Fixing Missed Review Requests with a Claude Code Mod',
   ],
   [
@@ -88,6 +124,8 @@ const pages = [
   ['ja/index.html', 'hatai-lang'],
   ['index.html', 'Fixing Missed Review Requests with a Claude Code Mod'],
   ['ja/index.html', 'レビュー依頼に気づけない問題を Claude Code の Mod で解いた話'],
+  ['index.html', 'Fixing the Clamshell Touch ID Problem with the immurok IK-1 Wireless Fingerprint Key'],
+  ['ja/index.html', 'クラムシェルで指紋認証が使えない問題を、ワイヤレス指紋キー immurok IK-1 で解いた話'],
   ['index.html', 'gitz'],
   ['ja/index.html', 'gitz'],
   ['404.html', 'Page not found'],
