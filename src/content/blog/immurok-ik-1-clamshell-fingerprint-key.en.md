@@ -6,17 +6,21 @@ date: "2026-12-18"
 
 > This article was drafted by AI and reviewed and edited by the author.
 
-My MacBook lives in clamshell mode: lid closed, hooked up to an external display and keyboard. It works well, except for one thing — Touch ID. The sensor is on the MacBook itself, so with the lid closed there is nothing to touch. Every screen unlock, every authentication prompt from an app, meant typing my password. A small thing, but it grated.
+You come back to your desk. The screen is locked. You type your password. You go make coffee, come back, and it is locked again. Password again.
 
-What fixed it was the [immurok IK-1](https://immurok.com/ik-1/), a wireless fingerprint key I backed on Kickstarter. I have been using it for a while now and like it a lot, so here is a proper introduction.
+When your MacBook lives in clamshell mode — lid closed, external display and keyboard — this is the daily loop. The Touch ID sensor is on the MacBook itself, and with the lid shut there is nothing to touch. Each password takes seconds, but the repetition wears on you.
 
-## The problem: no Touch ID in clamshell mode
+What ended the loop for me was the [immurok IK-1](https://immurok.com/ik-1/), a wireless fingerprint key I backed on Kickstarter. I have been using it for a while now and like it a lot, so here it is.
 
-One option is a Magic Keyboard with Touch ID. But I use a split keyboard, so replacing the keyboard was never on the table. I had once seen someone on X who had extracted just the Touch ID part from a Magic Keyboard to use as a standalone fingerprint reader, and thought: that is exactly what I want. A fingerprint reader that has nothing to do with the keyboard.
+## All I wanted was the Touch ID part
 
-The IK-1 is almost comically on point: a standalone wireless fingerprint key for desktop Macs, Windows PCs and Linux machines that have no fingerprint reader of their own. I first heard about it in an email from Kickstarter. Its campaign ran in August 2026 and, according to the maker, closed with 4,634 backers pledging S$480,299. The list price is US$69; my pledge was about ¥12,000, and the wait from backing to delivery was about two months.
+The obvious fix is a Magic Keyboard with Touch ID. But I use a split keyboard, so replacing the keyboard was never on the table.
 
-What convinced me was the price, the wireless design, the open source, and the AI-agent fingerprint gate I will get to below. Since it was not an expensive purchase, I never really worried about the usual Kickstarter risk of it not shipping, and apart from the shipping notice I did not follow the progress updates.
+Some time ago I saw something delightful on X: someone had extracted just the Touch ID part from a Magic Keyboard and was using it as a standalone fingerprint reader. That, I thought. That is exactly what I want — a small device that does fingerprint authentication and nothing else, independent of the keyboard.
+
+A while later, an email from Kickstarter introduced me to the IK-1: a standalone wireless fingerprint key for desktop Macs, Windows PCs and Linux machines with no fingerprint reader of their own. The "that" I had wanted was simply a product now.
+
+Its campaign ran in August 2026 and, according to the maker, closed with 4,634 backers pledging S$480,299. The list price is US$69; my pledge was about ¥12,000, and the wait from backing to delivery was about two months. What convinced me was the price, the wireless design, the open source, and the AI-agent fingerprint gate I will get to below. Since it was not an expensive purchase, I never really worried about the usual Kickstarter risk of it not shipping, and apart from the shipping notice I did not follow the progress updates.
 
 ## The product
 
@@ -26,13 +30,13 @@ It connects over Bluetooth LE and pairs with up to two computers. The 110 mAh ba
 
 ![The immurok IK-1 in hand (image: immurok official site)](/blog/immurok-ik-1-clamshell-fingerprint-key/official-in-hand.webp)
 
-## How it works
+## How it works: fingerprints never leave the device
 
 On macOS, a menu bar app runs the show. Administrator prompts such as sudo go through a PAM module[^pam], and screen unlock through a dedicated helper path; either way, a password entry becomes a fingerprint touch. Those are also my main uses: unlocking the screen, and approving the authentication prompts some apps raise.
 
 The fingerprint handling is reassuringly designed. Templates are stored on the device, and matching happens on the device as well. What crosses Bluetooth is only an HMAC-signed "match succeeded" notification — never fingerprint data. Pairing uses an ECDH (P-256) key exchange, firmware updates are signed and downgrades are refused, and opening the case of a paired unit trips a tamper switch that wipes it. There is no account, no server and no telemetry. The companion apps are open source under Apache 2.0 ([github.com/immurok](https://github.com/immurok)); the firmware and hardware are source-available under BSL 1.1, converting to Apache 2.0 in 2030.
 
-For a device you entrust with something like a fingerprint, being able to see inside it was one of my reasons for buying. Personally, I had no resistance to entrusting it in the first place.
+I did not follow the progress updates myself, but the maker apparently published even the unflattering parts on their blog — pilot-run defects, a security vulnerability they found, and how they fixed them. For a device you entrust with something like a fingerprint, being able to see inside it, and how it is made, was one of my reasons for buying. Personally, I had no resistance to entrusting it in the first place.
 
 One thing to say up front: the IK-1 is not a FIDO or passkey device. It cannot sign you in to websites, and the maker says so plainly in their FAQ.
 
@@ -41,7 +45,7 @@ One thing to say up front: the IK-1 is not a FIDO or passkey device. It cannot s
 
 It sits next to a security key like a YubiKey rather than replacing one.
 
-## Using it
+## Using it: three times a day, and every time counts
 
 ![The immurok IK-1 on my desk, between the keyboard and the trackball](/blog/immurok-ik-1-clamshell-fingerprint-key/desk.jpg)
 
@@ -49,15 +53,15 @@ Setup was easy. I enrolled two fingerprints: my right index and middle fingers. 
 
 Out of the box, the first impression was how light and small it is. The finish is properly done, too — nothing about it feels cheap. Being wireless, it can sit anywhere; mine currently lives on top of the monitor stand.
 
-In practice I touch it about three times a day. I was never prompted for authentication that often to begin with, but not having to type my password each time is a genuine relief. The moment I feel glad I bought it is, predictably, the moment macOS asks for my password. Besides screen unlock, I use it to unlock password managers like 1Password and for System Settings authentication.
+In practice I touch it about three times a day. Counted coldly, that is not much. And yet not having to type my password each time is a genuine relief — the moment I feel glad I bought it is, predictably, the moment macOS asks for my password. Besides screen unlock, I use it to unlock password managers like 1Password and for System Settings authentication.
 
 Honestly, recognition is a little slower and a little less accurate than Touch ID. If I had to name one shortcoming, this is it — Touch ID-level speed would make it perfect. It is not enough to bother me, though. What I like is that the lamp on the unit shows by how it lights whether authentication went through, and when it does not, you can roughly tell why. That said, my fingerprint has never actually failed to read so far, so what happens on failure is still unseen. It has worked fine on winter fingers too — although my hands do not dry out much, so take that with a grain of salt.
 
 The unlock flow itself feels almost identical to Touch ID. Right after waking from sleep there can be a short wait while Bluetooth reconnects, and the light on the unit tells you whether it has connected.
 
-Battery life is still an open question. The unit arrived 60 % charged and I have not charged it since. Verifying the official "over a month" figure will take more time. The battery itself, by the way, is a standard-size cell you can swap yourself — after unpairing first, since opening the case trips the tamper switch.
+Battery life is still an open question. The entire track record so far is this: the unit arrived 60 % charged, and I have not charged it since. Verifying the official "over a month" figure will take more time. The battery itself, by the way, is a standard-size cell you can swap yourself — after unpairing first, since opening the case trips the tamper switch.
 
-## Not tried yet: the fingerprint gate for AI agents
+## Not tried yet: telling an AI agent "wait" with a fingerprint
 
 The IK-1 has one more feature I have not used yet: a fingerprint gate for AI coding agents. One line on the maker's page sums the idea up well:
 
