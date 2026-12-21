@@ -1,6 +1,7 @@
 ---
 title: "Fixing Missed Review Requests with a Claude Code Mod"
 description: "I rebuilt the review-request notifications we lost in the Slack-to-Teams migration as a Claude Code Mod. This post covers the implementation in detail: a single GraphQL search, a shared cache, and waiting times measured in business days."
+image: /blog/claude-code-mod-review-requests/og.en.png
 date: "2026-12-15"
 ---
 

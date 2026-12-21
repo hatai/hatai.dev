@@ -10,7 +10,22 @@ export interface Post {
   title: string
   description: string
   date: string
+  /** Site-relative path of the social-share (OG) image; always resolved. */
+  image: string
   html: string
+}
+
+export const DEFAULT_OG_IMAGE = '/og-default.png'
+
+const RASTER_IMAGE_RE = /\.(?:png|jpe?g|webp)(?:[?#].*)?$/i
+
+/** First raster image in the rendered body (SVG diagrams are skipped: most
+ * share targets do not render SVG og:images). */
+function firstRasterImage(html: string): string | undefined {
+  for (const match of html.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)) {
+    if (RASTER_IMAGE_RE.test(match[1])) return match[1]
+  }
+  return undefined
 }
 
 const FILE_NAME_RE = /^(.+)\.(en|ja)\.md$/
@@ -22,6 +37,7 @@ interface Frontmatter {
   description?: unknown
   date?: unknown
   translationKey?: unknown
+  image?: unknown
 }
 
 export function parsePostFile(name: string, source: string): Post {
@@ -50,6 +66,9 @@ export function parsePostFile(name: string, source: string): Post {
     throw new Error(`frontmatter "date" must be YYYY-MM-DD: ${name}`)
   }
 
+  const html = withImageCaptions(
+    renderHtml(sourceMatch[2], { highlighter: highlightMarkdownCode }),
+  )
   return {
     slug: fileNameMatch[1],
     lang: fileNameMatch[2] as Locale,
@@ -60,7 +79,11 @@ export function parsePostFile(name: string, source: string): Post {
     title: data.title,
     description: typeof data.description === 'string' ? data.description : '',
     date: data.date,
-    html: withImageCaptions(renderHtml(sourceMatch[2], { highlighter: highlightMarkdownCode })),
+    image:
+      typeof data.image === 'string' && data.image.startsWith('/')
+        ? data.image
+        : (firstRasterImage(html) ?? DEFAULT_OG_IMAGE),
+    html,
   }
 }
 
