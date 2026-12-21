@@ -6,7 +6,8 @@ date: "2026-12-18"
 
 > This article was drafted by AI and reviewed and edited by the author.
 
-![The immurok IK-1 next to a keyboard (image: immurok official site)](/blog/immurok-ik-1-clamshell-fingerprint-key/official-header.webp)
+![The immurok IK-1 on my desk, between the keyboard and the trackball](/blog/immurok-ik-1-clamshell-fingerprint-key/desk.jpg)
+
 
 You come back to your desk. The screen is locked. You type your password. You go make coffee, come back, and it is locked again. Password again.
 
@@ -49,7 +50,6 @@ It sits next to a security key like a YubiKey rather than replacing one.
 
 ## Using it: three times a day, and every time counts
 
-![The immurok IK-1 on my desk, between the keyboard and the trackball](/blog/immurok-ik-1-clamshell-fingerprint-key/desk.jpg)
 
 Setup was easy. I enrolled two fingerprints: my right index and middle fingers. The official app supports Japanese out of the box, and its explanations are simple and clear. The paper manual is English only, but the English is gentle and the diagrams are good, so you can set it up by feel.
 

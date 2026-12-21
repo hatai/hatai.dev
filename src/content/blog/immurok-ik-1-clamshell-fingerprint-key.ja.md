@@ -6,7 +6,8 @@ date: "2026-12-18"
 
 > この記事は、AI が下書きを作成し、人間（筆者）が内容の確認と修正を行ったものです。
 
-![キーボードの脇に置かれた immurok IK-1（画像：immurok 公式サイト）](/blog/immurok-ik-1-clamshell-fingerprint-key/official-header.webp)
+![筆者のデスク上の immurok IK-1（キーボードとトラックボールの間）](/blog/immurok-ik-1-clamshell-fingerprint-key/desk.jpg)
+
 
 席を外して戻ってくる。画面はロックされている。パスワードを打つ。コーヒーを淹れて戻ってくる。またロックされている。またパスワードを打つ。
 
@@ -49,7 +50,6 @@ Mac では、メニューバーアプリが中心になって動きます。sudo
 
 ## 使ってみて：1 日 3 回、でも確実に楽
 
-![筆者のデスク上の immurok IK-1（キーボードとトラックボールの間）](/blog/immurok-ik-1-clamshell-fingerprint-key/desk.jpg)
 
 セットアップは簡単でした。登録したのは右手の人差し指と中指の 2 本。公式アプリは最初から日本語対応で、説明もシンプルで分かりやすい。紙の説明書は英語だけですが、優しい英語で図もいいので、フィーリングで進められます。
 
