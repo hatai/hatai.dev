@@ -10,9 +10,9 @@ When you use a Mac in clamshell mode — lid closed, connected to an external di
 
 ## The problem: no Touch ID in clamshell mode
 
-The Touch ID sensor sits on the MacBook itself, and in clamshell mode the lid is closed, so there is nothing to touch. One option is to switch to a Magic Keyboard with Touch ID, but I did not want to give up the keyboard I already use. What I wanted was a fingerprint reader that is independent of the keyboard.
+The Touch ID sensor sits on the MacBook itself, and in clamshell mode the lid is closed, so there is nothing to touch. One option is to switch to a Magic Keyboard with Touch ID, but I use a split keyboard, so replacing the keyboard was not an option. I had once seen someone on X who had extracted just the Touch ID part from a Magic Keyboard to use it as a fingerprint reader, and thought that was exactly right. What I wanted was that: a fingerprint reader independent of the keyboard.
 
-The immurok IK-1 fills exactly that gap: a standalone wireless fingerprint key for desktop Macs, Windows PCs and Linux machines that have no fingerprint reader of their own. Its Kickstarter campaign ran in August 2026 and, according to the maker, closed with 4,634 backers pledging S$480,299. The price is US$69. I backed it there, and my unit arrived recently.
+The immurok IK-1 fills exactly that gap: a standalone wireless fingerprint key for desktop Macs, Windows PCs and Linux machines that have no fingerprint reader of their own. I first heard about it in an email from Kickstarter. Its campaign ran in August 2026 and, according to the maker, closed with 4,634 backers pledging S$480,299. The list price is US$69; my pledge was about ¥12,000, and the wait from backing to delivery was about two months.
 
 ## The product
 
@@ -32,11 +32,15 @@ One boundary worth stating: the IK-1 is not a FIDO or passkey device. Website si
 
 ## Using it
 
-The first thing I noticed is the freedom of placement. Being wireless, it sits between my keyboard and trackball, right where my hand already goes. The size and the aluminum finish feel right, and it does not look cheap on the desk.
+Setup was easy. I enrolled two fingerprints: my right index and middle fingers. The official app supports Japanese out of the box, and its explanations are simple and clear. The paper manual is English only, but the English is gentle and the diagrams are good, so you can set it up by feel.
 
-Setup was easy. The official app is clear to follow, pairing and fingerprint enrolment included. Unlocking now takes a single touch, and the "just rest a finger" feeling that clamshell mode had taken away is back. So far I have no complaints.
+Being wireless, it can sit anywhere; mine currently lives on top of the monitor stand. The size and the aluminum finish feel right, and it does not look cheap on the desk.
 
-What I cannot judge yet is battery life in practice. The rating says over a month, but I have not used it long enough to verify that. That verdict will have to wait.
+In practice I touch it about three times a day. I was never prompted for authentication that often to begin with, but not having to type my password each time is a relief. Besides screen unlock, I use it to unlock password managers like 1Password and for System Settings authentication.
+
+Recognition is a little slower and a little less accurate than Touch ID — not enough to bother me. What I like is that the lamp on the unit shows by how it lights whether authentication went through, and when it does not, you can roughly tell why. It has worked fine on winter fingers too, although my hands do not dry out much, so take that with a grain of salt.
+
+Battery life is still an open question. The unit arrived 60 % charged and I have not charged it since. I have not used it long enough to test the maker's "over a month" rating, so that verdict will have to wait.
 
 ## Not tried yet: the fingerprint gate for AI agents
 
@@ -51,10 +55,10 @@ imk run --agent -- git push origin main
 
 When an agent runs a command this way, an overlay shows the verbatim command — no summary, no paraphrase — and nothing runs until you touch the IK-1. Dismiss the overlay, or let 30 seconds pass, and the subprocess receives SIGTERM while the wrapper exits with code 77, which the agent reads as "the user said no" and does not retry. On approval, a single touch also covers sudo's pre-authorization (five minutes), SSH signing and secret reads inside that subprocess. API keys can live on the device with only `imk://` URIs written in `.env`; after your touch, the real values are injected into the child process's environment at exec time, so neither the agent nor its transcript ever sees them.
 
-I hand development work to coding agents every day, and how to approve their privileged operations is a constant question. Reducing approval to "read the actual command on screen, then physically place your finger" carries a different weight from clicking Allow in a software dialog. I have not tried this yet; when I do, it deserves a follow-up post.
+I hand development work to coding agents every day, and how to approve their privileged operations is a constant question. Reducing approval to "read the actual command on screen, then physically place your finger" carries a different weight from clicking Allow in a software dialog. When I try it, I want to start with Claude Code's approvals in general. Pairing with a second computer is also on the list but still untouched. Either way, there will be a follow-up post.
 
 ## Closing
 
-For a Mac that lacks a fingerprint reader because it lives in clamshell mode or on a desktop, the immurok IK-1 adds back exactly the missing piece. For my uses — screen unlock and app authentication prompts — it does what I bought it for. Measuring the battery and testing the agent gate are homework for later.
+For a Mac that lacks a fingerprint reader because it lives in clamshell mode or on a desktop, the immurok IK-1 adds back exactly the missing piece. I would recommend it to anyone who uses a keyboard without Touch ID and finds typing a password at every approval tedious; for a product shipped from overseas, the price is not unreasonable either. For my uses — screen unlock and app authentication prompts — it does what I bought it for. Measuring the battery and testing the agent gate are homework for later.
 
 [^pam]: PAM (Pluggable Authentication Modules) — the mechanism macOS and Linux use to plug in and extend authentication methods for login, sudo and similar prompts.
