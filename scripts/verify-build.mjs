@@ -95,6 +95,22 @@ const pages = [
     'install --cask immurok/tap/immurok',
   ],
   [
+    'ja/blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
+    'og:image" content="https://hatai.dev/blog/immurok-ik-1-clamshell-fingerprint-key/desk.jpg',
+  ],
+  [
+    'ja/blog/claude-code-mod-review-requests/index.html',
+    'og:image" content="https://hatai.dev/blog/claude-code-mod-review-requests/og.png',
+  ],
+  [
+    'index.html',
+    'og:image" content="https://hatai.dev/og-default.png',
+  ],
+  [
+    'index.html',
+    'twitter:card" content="summary_large_image',
+  ],
+  [
     'blog/immurok-ik-1-clamshell-fingerprint-key/index.html',
     'class="footnotes"',
   ],

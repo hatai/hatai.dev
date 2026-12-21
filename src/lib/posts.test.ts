@@ -58,6 +58,26 @@ describe('parsePostFile', () => {
     expect(post.html).not.toContain('<figure>')
   })
 
+  it('resolves the OG image: frontmatter wins, then first raster image, then the default', () => {
+    const withFrontmatter = parsePostFile(
+      'a.en.md',
+      `---\ntitle: t\ndate: 2026-01-01\nimage: /custom/og.png\n---\n\n![x](/body.jpg)\n`,
+    )
+    expect(withFrontmatter.image).toBe('/custom/og.png')
+
+    const withRaster = parsePostFile(
+      'b.en.md',
+      `---\ntitle: t\ndate: 2026-01-01\n---\n\n![diagram](/d.svg)\n\n![photo](/p.webp)\n`,
+    )
+    expect(withRaster.image).toBe('/p.webp')
+
+    const svgOnly = parsePostFile(
+      'c.en.md',
+      `---\ntitle: t\ndate: 2026-01-01\n---\n\n![diagram](/d.svg)\n`,
+    )
+    expect(svgOnly.image).toBe('/og-default.png')
+  })
+
   it('honors an explicit translationKey', () => {
     const post = parsePostFile('konnichiwa.ja.md', JA_POST)
     expect(post.translationKey).toBe('hello-world')

@@ -1,6 +1,7 @@
 ---
 title: "Connecting a Personal AI Agent to My Home Dev Machine over MCP"
 description: "To solve work stalling while it waited on my approval, I connected Muse, an always-on personal AI agent, to T3 Code on my home machine over MCP. The setup, what worked, and what still has me stuck."
+image: /blog/dev-environment-muse-t3-mcp/og.png
 date: "2026-11-18"
 ---
 

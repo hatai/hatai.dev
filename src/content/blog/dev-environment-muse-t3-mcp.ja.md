@@ -1,6 +1,7 @@
 ---
 title: "個人AIエージェントと自宅の開発マシンを MCP でつないだ話"
 description: "Coding Agent の確認待ちで作業が止まる問題を解くために、常駐の個人AIエージェント Muse と自宅の T3 Code を MCP でつないだ。構成、効いたこと、まだ困っていること。"
+image: /blog/dev-environment-muse-t3-mcp/og.png
 date: "2026-11-18"
 ---
 

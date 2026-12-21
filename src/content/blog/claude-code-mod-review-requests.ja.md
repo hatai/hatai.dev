@@ -1,6 +1,7 @@
 ---
 title: "レビュー依頼に気づけない問題を Claude Code の Mod で解いた話"
 description: "Slack から Teams への移行で消えたレビュー依頼の通知を、Claude Code の Mod で作り直した。GraphQL 検索を1回にまとめた取得、共有キャッシュ、営業日ベースの待ち時間表示など、実装の詳細をまとめる。"
+image: /blog/claude-code-mod-review-requests/og.png
 date: "2026-12-15"
 ---
 

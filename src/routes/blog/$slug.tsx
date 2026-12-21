@@ -21,6 +21,12 @@ export const Route = createFileRoute('/blog/$slug')({
         ...(translated
           ? [{ property: 'og:locale:alternate', content: 'ja_JP' }]
           : []),
+        { property: 'og:site_name', content: 'hatai.dev' },
+        { property: 'og:image', content: `${SITE_URL}${post.image}` },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:title', content: post.title },
+        { name: 'twitter:description', content: post.description },
+        { name: 'twitter:image', content: `${SITE_URL}${post.image}` },
         { name: 'article:published_time', content: post.date },
       ],
       links: [
