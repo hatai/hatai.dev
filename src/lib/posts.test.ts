@@ -39,6 +39,25 @@ describe('parsePostFile', () => {
     expect(post.html).toContain('<strong>bold</strong>')
   })
 
+  it('renders an image with a title as a figure with a visible caption', () => {
+    const post = parsePostFile(
+      'pic.en.md',
+      `---\ntitle: t\ndate: 2026-01-01\n---\n\n![alt text](/img.jpg "My Caption")\n`,
+    )
+    expect(post.html).toContain('<figure><img src="/img.jpg" alt="alt text">')
+    expect(post.html).toContain('<figcaption>My Caption</figcaption></figure>')
+    expect(post.html).not.toContain('title="My Caption"')
+  })
+
+  it('leaves an image without a title as a plain paragraph image', () => {
+    const post = parsePostFile(
+      'pic.en.md',
+      `---\ntitle: t\ndate: 2026-01-01\n---\n\n![alt text](/img.jpg)\n`,
+    )
+    expect(post.html).toContain('<p><img src="/img.jpg" alt="alt text"></p>')
+    expect(post.html).not.toContain('<figure>')
+  })
+
   it('honors an explicit translationKey', () => {
     const post = parsePostFile('konnichiwa.ja.md', JA_POST)
     expect(post.translationKey).toBe('hello-world')

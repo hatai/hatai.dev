@@ -6,7 +6,7 @@ date: "2026-12-18"
 
 > This article was drafted by AI and reviewed and edited by the author.
 
-![The immurok IK-1 on my desk, between the keyboard and the trackball](/blog/immurok-ik-1-clamshell-fingerprint-key/desk.jpg)
+![The immurok IK-1 on my desk, between the keyboard and the trackball](/blog/immurok-ik-1-clamshell-fingerprint-key/desk.jpg "The IK-1 on my desk, between the keyboard and the trackball")
 
 
 You come back to your desk. The screen is locked. You type your password. You go make coffee, come back, and it is locked again. Password again.
@@ -31,7 +31,7 @@ It measures 44 × 44 × 14.2 mm in a CNC-machined aluminum body and weighs about
 
 It connects over Bluetooth LE and pairs with up to two computers. The 110 mAh battery charges over USB-C (charging only; the port carries no data), and the official rating is over a month per charge. The sensor is capacitive, with matching rated at under 500 ms, and up to five fingerprints can be enrolled. Supported systems are macOS 13 or later, Windows 10/11, and major Linux distributions.
 
-![The immurok IK-1 in hand (image: immurok official site)](/blog/immurok-ik-1-clamshell-fingerprint-key/official-in-hand.webp)
+![The immurok IK-1 in hand (image: immurok official site)](/blog/immurok-ik-1-clamshell-fingerprint-key/official-in-hand.webp "The IK-1 in hand (image: immurok official site)")
 
 ## How it works: fingerprints never leave the device
 
@@ -44,14 +44,15 @@ I did not follow the progress updates myself, but the maker apparently published
 One thing to say up front: the IK-1 is not a FIDO or passkey device. It cannot sign you in to websites, and the maker says so plainly in their FAQ.
 
 > A YubiKey and passkeys prove who you are to a website. immurok removes password friction on the machine in front of you: screen unlock, sudo, admin prompts, SSH and Git signing.
-> (immurok official site, FAQ)
+>
+> — Source: immurok official site, FAQ
 
 It sits next to a security key like a YubiKey rather than replacing one.
 
 ## Using it: three times a day, and every time counts
 
 
-Setup was easy. I enrolled two fingerprints: my right index and middle fingers. The official app supports Japanese out of the box, and its explanations are simple and clear. The paper manual is English only, but the English is gentle and the diagrams are good, so you can set it up by feel.
+Getting started was almost anticlimactically easy: install the official app, pair by following the on-screen steps, enroll your fingerprints, and you're done. I enrolled two fingerprints: my right index and middle fingers. The app supports Japanese out of the box, and its explanations are simple and clear. The paper manual is English only, but the English is gentle and the diagrams are good, so you can set it up by feel.
 
 Out of the box, the first impression was how light and small it is. The finish is properly done, too — nothing about it feels cheap. Being wireless, it can sit anywhere; mine currently lives on top of the monitor stand.
 
@@ -68,11 +69,12 @@ Battery life is still an open question. The entire track record so far is this: 
 The IK-1 has one more feature I have not used yet: a fingerprint gate for AI coding agents. One line on the maker's page sums the idea up well:
 
 > Agents do not have fingers, which turns out to be the useful part.
-> (immurok official site)
+>
+> — Source: immurok official site
 
 An agent has no fingers — which is exactly why placing yours is proof of human involvement.
 
-![The fingerprint gate flow for AI agents (image: immurok official site)](/blog/immurok-ik-1-clamshell-fingerprint-key/official-agent-flow.webp)
+![The fingerprint gate flow for AI agents (image: immurok official site)](/blog/immurok-ik-1-clamshell-fingerprint-key/official-agent-flow.webp "The fingerprint gate flow for AI agents (image: immurok official site)")
 
 The mechanism is simple: wrap privileged commands in `imk run --agent --`.
 
