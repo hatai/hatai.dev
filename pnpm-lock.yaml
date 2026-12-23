@@ -16,7 +16,7 @@ importers:
         version: 1.2.12
       '@tanstack/markdown':
         specifier: ^1.2.2
-        version: 1.2.3
+        version: 1.2.4
       '@tanstack/solid-router':
         specifier: 2.0.0-rc.12
         version: 2.0.0-rc.12(@solidjs/web@2.0.6(solid-js@2.0.5))(solid-js@2.0.5)
@@ -532,8 +532,8 @@ packages:
     resolution: {integrity: sha512-w1+YvwmTkwt5n8yUqEH3IWZ9DsmorCZW/EQ3KYHnqEgIkOZpH54NvW6/Epq3Dzb8H0ifIeYX8PExvrNLIH5FIA==}
     engines: {node: '>=20.19'}
 
-  '@tanstack/markdown@1.2.3':
-    resolution: {integrity: sha512-QtNTCKHcXl+A2IAP91Pz1dQOiERkXlcQ6w1U2mQu9CnZJZQVN2L7WloSH/kCym7Cpu9+kWuaz6JgJPdVVNj1Pg==}
+  '@tanstack/markdown@1.2.4':
+    resolution: {integrity: sha512-Mx/wgSU0ozOcPeC0j3qcFRDAwbAau9FqaGv2SJPGh0JtQeDpcekzQj+bLpP8lm5cQDtOzL6g4T1ndsdN+zdwZQ==}
     peerDependencies:
       octane: '>=0.1.12'
       react: '>=18'
@@ -1766,7 +1766,7 @@ snapshots:
 
   '@tanstack/history@1.162.5': {}
 
-  '@tanstack/markdown@1.2.3': {}
+  '@tanstack/markdown@1.2.4': {}
 
   '@tanstack/router-core@1.171.39':
     dependencies:
