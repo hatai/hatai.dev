@@ -13,7 +13,7 @@ importers:
         version: 2.0.6(solid-js@2.0.6)
       '@tanstack/highlight':
         specifier: ^1.2.12
-        version: 1.2.17
+        version: 1.2.18
       '@tanstack/markdown':
         specifier: ^1.2.2
         version: 1.2.5
@@ -524,8 +524,8 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
-  '@tanstack/highlight@1.2.17':
-    resolution: {integrity: sha512-vqLnp6iC7DcDfISKG2+9V15xBnIH0KlMC5afdF3UbhIggNMl3z7cwXScWqMpmIiz7Z27cTwrVu6v+U5PE6Pdaw==}
+  '@tanstack/highlight@1.2.18':
+    resolution: {integrity: sha512-yINcFjlkXci/NwS4MwR+wDUbDjAuArnp5vUkgMGqNtefOvaomuXwiJUWsS1+HLeqMX4UXAXmvFoAv8T3OH4KGQ==}
     engines: {node: '>=18'}
 
   '@tanstack/history@1.162.5':
@@ -1762,7 +1762,7 @@ snapshots:
       tailwindcss: 4.3.5
       vite: 8.4.6(jiti@2.7.0)
 
-  '@tanstack/highlight@1.2.17': {}
+  '@tanstack/highlight@1.2.18': {}
 
   '@tanstack/history@1.162.5': {}
 
